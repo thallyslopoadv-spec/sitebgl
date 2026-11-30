@@ -133,6 +133,27 @@
       "titulo": "Chegou notificação da Justiça do Trabalho: o que a empresa faz nos primeiros dias",
       "origem": "Artigo_Notificacao_Justica_Trabalho (1).docx",
       "observacao": "Artigo novo enviado ao Drive em 19/11/2026 e indicado pelo escritorio durante a execucao; nao constava da fila, entao nada foi removido dela. Dupla A a tarde corresponde a trabalhista, que era a area prevista: nao houve substituicao e a alternancia segue normal. A fila de trabalhista continua apenas com o item pendente de revisao do escritorio. Capa: 'artigo agora.jpg', enviada pelo escritorio a pasta Capas dos artigos em 19/11/2026 e indicada durante a execucao; recortada de 6000x4000 para 1200x675. Sem indicacao de banco de imagem no nome e sem autoria nos metadados, entao nao foi incluida linha de credito. Substituiu a capa que havia sido gerada por codigo."
+    },
+    {
+      "data": "2026-11-30",
+      "turno": "tarde",
+      "dupla": "B",
+      "area": "imobiliario",
+      "area_prevista": "empresarial",
+      "slug": "distrato-imovel-na-planta-quanto-construtora-pode-reter",
+      "titulo": "Quero desistir do imóvel na planta: quanto a construtora pode ficar do que eu paguei?",
+      "origem": "artigo enviado por fora pelo escritorio em 30/11/2026 (nao consta de arquivo da pasta do Drive)",
+      "observacao": "Substituicao: a fila de empresarial, area prevista da dupla B a tarde, esta vazia. Artigo novo indicado pelo escritorio durante a execucao; nao constava da fila, entao nada foi removido dela. Assinado pelo Dr. Thallys Lopo por indicacao expressa do documento. Capa gerada por codigo (scripts/gerar-capa.py imobiliario, semente 1130): nao ha na pasta Capas dos artigos imagem com nome correspondente a este artigo. Revisao: art. 43-A e art. 67-A da Lei 4.591/1964, incluidos pela Lei 13.786/2018, conferidos no Planalto; afetacao dos repetitivos sobre retencao no distrato confirmada em noticia oficial do STJ de 08/10/2026."
+    },
+    {
+      "data": "2026-11-30",
+      "turno": "extra",
+      "dupla": "B",
+      "area": "trabalhista",
+      "slug": "ofensa-grupo-whatsapp-trabalho-empresa-responde",
+      "titulo": "Funcionário ofendeu colega no grupo de WhatsApp do trabalho: a empresa responde?",
+      "origem": "artigo enviado por fora pelo escritorio em 30/11/2026 (nao consta de arquivo da pasta do Drive)",
+      "observacao": "Segundo artigo da mesma execucao, pedido expressamente pelo escritorio. Entrada marcada como extra: nao altera a alternancia das duplas. Assinado pela Dra. Cecilia Galvao, conforme o documento. Capa gerada por codigo (scripts/gerar-capa.py trabalhista, semente 1131). Revisao: arts. 932, III, e 933 do Codigo Civil e arts. 223-A a 223-G da CLT conferidos no Planalto. Fica para decisao do escritorio incluir ou nao a mencao ao art. 23, II, da Lei 14.457/2022 (canal de denuncia nas empresas com CIPA), sugerida nas notas do documento e confirmada no Planalto, mas nao acrescentada por constituir conteudo novo."
     }
   ],
   "fila": {
