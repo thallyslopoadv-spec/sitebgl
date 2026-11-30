@@ -2074,11 +2074,3 @@ html:not(.js) .pub-filter { display: none; }
 .article-body .article-wa p { text-align: left; hyphens: manual; margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.6; }
 .article-body .article-wa p::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; font-family: inherit; }
 .article-wa .btn { width: fit-content; }
-
-/* Listas no corpo do artigo (mesma escala tipografica dos paragrafos). */
-.article-body ul { margin: 0 0 1.5em; padding-left: 1.35rem; list-style: disc; }
-.article-body ul li { font-size: 1.15rem; line-height: 1.78; color: #2a3344; margin-bottom: .45em; }
-.article-body ul li::marker { color: var(--navy); }
-@media (max-width: 720px) {
-  .article-body ul li { font-size: 1.03rem; line-height: 1.72; }
-}
