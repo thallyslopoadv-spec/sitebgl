@@ -154,6 +154,17 @@
       "titulo": "Funcionário ofendeu colega no grupo de WhatsApp do trabalho: a empresa responde?",
       "origem": "artigo enviado por fora pelo escritorio em 30/11/2026 (nao consta de arquivo da pasta do Drive)",
       "observacao": "Segundo artigo da mesma execucao, pedido expressamente pelo escritorio. Entrada marcada como extra: nao altera a alternancia das duplas. Assinado pela Dra. Cecilia Galvao, conforme o documento. Capa: foto enviada pelo escritorio durante a execucao (vitaly-gariev-S-YM-CY8X8A-unsplash.jpg, cena de escritorio), redimensionada de 2576x1449 para 1200x675; substituiu a capa que havia sido gerada por codigo. Credito a Vitaly Gariev, via Unsplash, indicado no fim do artigo, porque o nome do arquivo identifica a autoria. Revisao: arts. 932, III, e 933 do Codigo Civil e arts. 223-A a 223-G da CLT conferidos no Planalto. Fica para decisao do escritorio incluir ou nao a mencao ao art. 23, II, da Lei 14.457/2022 (canal de denuncia nas empresas com CIPA), sugerida nas notas do documento e confirmada no Planalto, mas nao acrescentada por constituir conteudo novo. A pedido do escritorio, as listas com marcadores foram convertidas em texto corrido; a regra de estilo de lista acrescentada ao css foi removida por ter ficado sem uso."
+    },
+    {
+      "data": "2026-12-03",
+      "turno": "tarde",
+      "dupla": "A",
+      "area": "empresarial",
+      "area_prevista": "trabalhista",
+      "slug": "o-que-conferir-antes-de-assinar-contrato-com-novo-parceiro-comercial",
+      "titulo": "Novo parceiro comercial: o que conferir antes de assinar o contrato?",
+      "origem": "Artigo - Novo parceiro comercial o que conferir antes de assinar o contrato.docx",
+      "observacao": "Substituicao: a fila de trabalhista, area prevista da dupla A a tarde, tem apenas o item pendente de revisao do escritorio, entao nao havia item disponivel. Em vez do primeiro item da area com a maior fila (imobiliario), foi publicado o artigo novo enviado a pasta do Drive em 03/12/2026 as 15:57, poucos minutos antes desta execucao; nao constava da fila, entao nada foi removido dela. Assinado pela Dra. Cecilia Galvao por indicacao expressa do documento, embora empresarial seja area do Dr. Thallys na regra geral. Capa gerada por codigo (scripts/gerar-capa.py empresarial, semente 712), por nao haver imagem correspondente na pasta Capas dos artigos. Revisao: art. 47 do Codigo Civil e art. 5-A, paragrafo 5, da Lei 6.019/1974, incluido pela Lei 13.429/2017, conferidos no Planalto. Titulo da pagina encurtado para 51 caracteres, porque o da ficha de SEO tinha 72. Grafia do dispositivo corrigida de 5-A para 5o-A no corpo do texto."
     }
   ],
   "fila": {
