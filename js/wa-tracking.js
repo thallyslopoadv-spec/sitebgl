@@ -66,13 +66,46 @@
   }
   window.bglReferencia = referencia;
 
-  /* Links sem mensagem própria ganham uma mensagem pré-preenchida com a
-     página de origem e a referência. Links que já trazem ?text= (home,
-     páginas de área, landing pages, Guia) ficam como estão. */
-  function preencherMensagem(link, url) {
-    if (url.searchParams.has("text")) return;
-    var pagina = (document.title || "").split(" | ")[0].split(" — ")[0].trim().slice(0, 90);
-    var msg = "Olá! Vim pelo site da BGL" + (pagina ? " (página: " + pagina + ")" : "") + ". Ref.: " + referencia();
+  /* Sigla do botão que vai no código da mensagem. Permite ao escritório
+     saber, só pela conversa, em qual botão o lead clicou. */
+  var SIGLA_POSICAO = {
+    botao_flutuante: "FL", header: "TP", link_bio: "LB", hero: "IN",
+    cta_final: "CF", cta_secao: "CS", contato: "CT", meio_artigo: "MA",
+    artigo: "AR", footer: "RD", conteudo: "CO"
+  };
+
+  /* Frase de abertura escrita como o lead escreveria, conforme o tipo de
+     página. O título da página serve de assunto apenas em artigos; nas
+     demais ele é texto de SEO e soa artificial na boca do cliente. */
+  function aberturaDaMensagem() {
+    var titulo = (document.title || "").split(" | ")[0].split(" — ")[0].trim();
+    if (document.querySelector(".article-body, .article-hero") && titulo) {
+      return "Olá! Li no site da BGL o artigo \"" + titulo.slice(0, 90) + "\" e gostaria de falar com um advogado sobre o meu caso.";
+    }
+    var caminho = window.location.pathname;
+    if (/\/advogados\/|thallyslopo|ceciliagalvao/.test(caminho) && titulo) {
+      var nome = titulo.split(",")[0].trim();
+      return "Olá! Vi o perfil de " + nome + " no site da BGL e gostaria de falar sobre o meu caso.";
+    }
+    return "Olá! Encontrei a BGL pelo site e gostaria de falar com um advogado sobre o meu caso.";
+  }
+
+  /* Todo link do WhatsApp sai com o código da visita e a sigla do botão
+     no fim. Links sem mensagem própria ganham uma frase de abertura; os que
+     já trazem ?text= (páginas de área) mantêm a frase e ganham só o código.
+     Mensagens que já têm "Ref.:" (landing pages, Guia) ficam como estão. */
+  function preencherMensagem(link, url, posicao) {
+    var codigo = referencia() + "-" + (SIGLA_POSICAO[posicao] || "CO");
+    var atual = url.searchParams.get("text");
+    var msg;
+    if (atual !== null) {
+      /* Já tem código (landing pages, Guia ou clique anterior): não mexe. */
+      if (/Ref\.:|Cód\.:/.test(atual)) return;
+      msg = atual + "\n\nCód.: " + codigo;
+      url.searchParams.delete("text");
+    } else {
+      msg = aberturaDaMensagem() + "\n\nCód.: " + codigo;
+    }
     /* encodeURIComponent (espaço como %20): o "+" de URLSearchParams nem
        sempre é lido como espaço pelo WhatsApp. */
     var base = url.href.split("#")[0];
@@ -124,8 +157,9 @@
     if (link === ultimoClique.el && agora - ultimoClique.t < 350) return;
     ultimoClique = { el: link, t: agora };
 
-    preencherMensagem(link, url);
-    registrarWhatsApp({ posicao: posicaoDoLink(link), texto: textoSeguro(link) });
+    var posicao = posicaoDoLink(link);
+    preencherMensagem(link, url, posicao);
+    registrarWhatsApp({ posicao: posicao, texto: textoSeguro(link) });
 
     /* Conversão do Google Ads: ativar quando o rótulo for confirmado para o
        site institucional (as landing pages já usam AW-18117456860).
