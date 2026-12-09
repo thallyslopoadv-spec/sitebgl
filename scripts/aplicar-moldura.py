@@ -100,7 +100,43 @@ RE_FONTES = re.compile(r'<link href="https://fonts\.googleapis\.com/css2\?[^"]*"
 RE_CABECALHO = re.compile(r'<header class="(?:nav|header)"[\s\S]*?</header>')
 RE_RODAPE = re.compile(r'<footer class="footer"[\s\S]*?</footer>')
 RE_BOTAO = re.compile(r'<a class="wa-float"[\s\S]*?</a>')
-RE_ABERTURA = re.compile(r'(<section class="pillar-hero"[^>]*>)(\s*<figure class="pillar-hero__photo">[\s\S]*?</figure>)?')
+RE_ABERTURA = re.compile(r'(<section class="pillar-hero[^"]*"[^>]*>)(\s*<figure class="pillar-hero__photo">[\s\S]*?</figure>)?')
+
+# Páginas de área: a abertura fica só com título, uma frase e um botão. O
+# rótulo, o segundo parágrafo e os atalhos para as seções descem para uma faixa
+# logo abaixo. Nenhum texto é alterado, só muda de lugar.
+AREAS = {"trabalhista-empresarial/index.html", "direito-empresarial/index.html",
+         "direito-imobiliario/index.html", "direito-civel/index.html"}
+RE_SECAO_ABERTURA = re.compile(r'<section class="pillar-hero"[^>]*>[\s\S]*?</section>')
+RE_ROTULO = re.compile(r'\n[ \t]*<span class="eyebrow">[\s\S]*?</span>')
+RE_APOIO = re.compile(r'\n[ \t]*<p class="pillar-hero__support">[\s\S]*?</p>')
+RE_ATALHO = re.compile(r'\n[ \t]*<a class="link-arrow"[\s\S]*?</a>')
+
+
+def enxugar_abertura(html: str) -> str:
+    if 'class="pillar-intro"' in html:
+        return html
+    m = RE_SECAO_ABERTURA.search(html)
+    if not m:
+        return html
+    secao = m.group(0)
+    rotulo, apoio, atalhos = RE_ROTULO.search(secao), RE_APOIO.search(secao), RE_ATALHO.findall(secao)
+    if not apoio:
+        return html
+    for trecho in ([rotulo.group(0)] if rotulo else []) + [apoio.group(0)] + atalhos:
+        secao = secao.replace(trecho, "", 1)
+    secao = secao.replace('<section class="pillar-hero"', '<section class="pillar-hero pillar-hero--area"', 1)
+    limpar = lambda t: re.sub(r"\s*\n\s*", " ", t.strip())
+    faixa = ['', '', '    <section class="pillar-intro">', '      <div class="container">', '        <div class="pillar-intro__text">']
+    if rotulo:
+        faixa.append("          " + limpar(rotulo.group(0)))
+    faixa += ["          " + limpar(apoio.group(0)), "        </div>"]
+    if atalhos:
+        faixa.append('        <div class="pillar-intro__links">')
+        faixa += ["          " + limpar(a) for a in atalhos]
+        faixa.append("        </div>")
+    faixa += ["      </div>", "    </section>"]
+    return html[:m.start()] + secao + "\n".join(faixa) + html[m.end():]
 RE_RETRATO = re.compile(r'(<img[^>]*\bsrc="(?:\.\./)*)assets/(cecilia-galvao|thallys-lopo)\.jpg"')
 
 
@@ -149,6 +185,10 @@ def aplicar(caminho: Path) -> str | None:
     if "js/main.js" not in html:
         html = re.sub(r'(<script src="((?:\.\./)*|/)js/wa-tracking\.js" defer></script>)',
                       lambda m: m.group(1) + '\n  <script src="' + m.group(2) + 'js/main.js" defer></script>', html, count=1)
+
+    # Abertura enxuta nas páginas de área
+    if rel in AREAS:
+        html = enxugar_abertura(html)
 
     # Foto da abertura
     if rel in FOTO_ABERTURA:
