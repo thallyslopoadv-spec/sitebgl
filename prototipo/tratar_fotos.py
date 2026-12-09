@@ -21,26 +21,27 @@ AZUL = np.array([0.055, 0.085, 0.160])  # azul quase preto do site
 # Curvas de tom (entrada -> saída). Quanto mais baixa a ponta direita,
 # mais escura e menos contrastada fica a imagem.
 PRESETS = {
-    # detalhe: madeira e luz quente viram grafite; só o azul conserva a cor
-    "detalhe": dict(curva=[0.025, 0.125, 0.300, 0.505, 0.740], cor=0.15, cor_azul=0.92, azul=0.48, vinheta=0.40),
+    # detalhe: a madeira fica em tom de nogueira, discreta; o azul conserva a cor
+    "detalhe": dict(curva=[0.025, 0.125, 0.300, 0.505, 0.740], cor=0.20, cor_azul=1.0, cor_quente=0.50, azul=0.32, vinheta=0.40),
     # abertura: o mesmo tratamento, um pouco mais aberto nos meios-tons
-    "abertura": dict(curva=[0.025, 0.140, 0.335, 0.555, 0.780], cor=0.15, cor_azul=0.92, azul=0.46, vinheta=0.34),
+    "abertura": dict(curva=[0.025, 0.140, 0.335, 0.555, 0.780], cor=0.20, cor_azul=1.0, cor_quente=0.50, azul=0.30, vinheta=0.34),
     # fundo: bem escuro, para ficar atrás de texto
-    "fundo": dict(curva=[0.020, 0.095, 0.230, 0.400, 0.600], cor=0.10, cor_azul=0.85, azul=0.55, vinheta=0.45),
-    # retrato: pele discreta, madeira do fundo quase sem cor, entorno frio
-    "retrato": dict(curva=[0.025, 0.165, 0.385, 0.610, 0.810], cor=0.26, cor_azul=0.90, azul=0.36, vinheta=0.38),
+    "fundo": dict(curva=[0.020, 0.095, 0.230, 0.400, 0.600], cor=0.14, cor_azul=0.95, cor_quente=0.36, azul=0.44, vinheta=0.45),
+    # retrato: pele e madeira do fundo com cor contida, entorno frio
+    "retrato": dict(curva=[0.025, 0.165, 0.385, 0.610, 0.810], cor=0.34, cor_azul=1.0, cor_quente=0.52, azul=0.28, vinheta=0.38),
     # capa: fotos de banco das publicações, claras de origem
-    "capa": dict(curva=[0.025, 0.110, 0.250, 0.420, 0.620], cor=0.12, cor_azul=0.85, azul=0.52, vinheta=0.42),
+    "capa": dict(curva=[0.025, 0.110, 0.250, 0.420, 0.620], cor=0.16, cor_azul=1.0, cor_quente=0.40, azul=0.46, vinheta=0.42),
 }
 
 # (foto, nome de saída, recorte em frações [esq, topo, dir, base], largura final, preset)
 FOTOS = [
     (10, "abertura", (0.00, 0.300, 1.00, 0.900), 2000, "abertura"),
     (10, "abertura-vertical", (0.00, 0.200, 1.00, 0.930), 1100, "abertura"),
-    (13, "escritorio-diploma", (0.00, 0.000, 1.00, 0.900), 1300, "detalhe"),
+    (3, "escritorio-sala", (0.00, 0.300, 1.00, 0.744), 2000, "detalhe"),
     (16, "escritorio-bonsai", (0.00, 0.120, 1.00, 0.900), 900, "detalhe"),
+    (19, "escritorio-quadro", (0.22, 0.240, 0.90, 0.700), 900, "detalhe"),
     (9, "area-empresarial", (0.00, 0.250, 1.00, 0.900), 1100, "detalhe"),
-    (3, "area-trabalhista", (0.00, 0.280, 1.00, 0.900), 1100, "detalhe"),
+    (2, "area-trabalhista", (0.00, 0.300, 1.00, 0.850), 1100, "detalhe"),
     (14, "area-imobiliario", (0.00, 0.150, 1.00, 0.950), 1100, "detalhe"),
     (12, "area-civil", (0.00, 0.100, 1.00, 0.900), 1100, "detalhe"),
     (8, "para-quem", (0.00, 0.120, 1.00, 0.980), 1300, "detalhe"),
@@ -82,7 +83,7 @@ def retocar(im, numero):
     return im
 
 
-def tratar(im, curva, cor, azul, vinheta, cor_azul=None, semente=7):
+def tratar(im, curva, cor, azul, vinheta, cor_azul=None, cor_quente=None, semente=7):
     a = np.asarray(im, dtype=np.float32) / 255.0
     pesos = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
     lum = (a * pesos).sum(axis=2, keepdims=True)
@@ -94,6 +95,14 @@ def tratar(im, curva, cor, azul, vinheta, cor_azul=None, semente=7):
         r, g, b = a[..., 0], a[..., 1], a[..., 2]
         quanto_azul = np.clip((b - np.maximum(r, g)) * 6.0 + 0.15, 0.0, 1.0)[..., None]
         cor = cor + (cor_azul - cor) * quanto_azul
+    #    Com cor_quente, a madeira e a luz quente conservam parte da cor; a
+    #    curva de tom, logo abaixo, escurece o dourado para um tom de nogueira.
+    if cor_quente is not None:
+        r, b = a[..., 0], a[..., 2]
+        quanto_quente = np.clip((r - b) * 3.5 - 0.10, 0.0, 1.0)[..., None]
+        cor = cor + (cor_quente - cor) * quanto_quente
+        a = a.copy()
+        a[..., 1] *= 1.0 - 0.05 * quanto_quente[..., 0]  # dourado um pouco menos esverdeado
     a = lum + (a - lum) * cor
 
     # 2. curva de tom: escurece e achata o contraste
