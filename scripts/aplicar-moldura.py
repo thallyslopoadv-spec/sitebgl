@@ -26,7 +26,7 @@ MARCA_JS = "<script>document.documentElement.classList.add('js');</script>"
 
 # Foto de detalhe na abertura de cada página (arquivo em assets/bgl/).
 FOTO_ABERTURA = {
-    "trabalhista-empresarial/index.html": ("area-trabalhista.jpg", 1100, 908),
+    "trabalhista-empresarial/index.html": ("area-trabalhista.jpg", 1100, 1283),
     "direito-empresarial/index.html": ("area-empresarial.jpg", 1100, 1072),
     "direito-imobiliario/index.html": ("area-imobiliario.jpg", 1100, 1320),
     "direito-civel/index.html": ("area-civil.jpg", 1100, 1320),

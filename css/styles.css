@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BGL Advogados — folha de estilos do site
+   BGL Advogados: folha de estilos do site
    Sistema: azul da marca, prata, serifa Bodoni Moda e DM Sans.
    Primeira parte: base e home. Segunda parte: páginas internas.
    A moldura (cabeçalho, rodapé, WhatsApp) é aplicada por scripts/aplicar-moldura.py.
@@ -51,7 +51,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- Tipografia ---------- */
 .eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 11.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-muted); }
-.eyebrow::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
 .dark .eyebrow, .hero .eyebrow { color: var(--on-dark-muted); }
 .display { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 3.75vw, 54px); line-height: 1.12; letter-spacing: -.008em; font-variation-settings: "opsz" 34; }
 .title { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.3vw, 48px); line-height: 1.13; letter-spacing: -.008em; font-variation-settings: "opsz" 30; }
@@ -237,7 +236,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .quote blockquote p { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.1vw, 45px); line-height: 1.2; letter-spacing: -.006em; font-variation-settings: "opsz" 30; }
 .quote blockquote em { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .quote cite { display: inline-flex; align-items: center; gap: 14px; margin-top: 36px; font-style: normal; font-size: 11.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--on-dark-muted); }
-.quote cite::before { content: ""; width: 34px; height: 1px; background: currentColor; }
 
 /* ---------- Sócios ---------- */
 .partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
@@ -499,7 +497,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .crumbs { margin-bottom: clamp(40px, 6vw, 84px); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark-muted); }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .crumbs li { display: inline-flex; align-items: center; gap: 12px; }
-.crumbs li + li::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .6; }
+.crumbs li + li::before { content: "/"; opacity: .5; }
 .crumbs a:hover { color: var(--white); }
 .crumbs span { color: var(--on-dark); }
 
@@ -602,11 +600,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .article-back:hover svg { transform: rotate(180deg) translateX(5px); }
 .article-back:hover { color: var(--white); }
 .kicker { display: flex; align-items: center; gap: 14px; margin-top: clamp(36px, 5vw, 64px); font-size: 11.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--on-dark-muted); }
-.kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .7; }
 .article-hero h1 { margin: 22px 0 28px; font-family: var(--serif); font-weight: 400; font-size: clamp(31px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -.008em; font-variation-settings: "opsz" 30; text-wrap: balance; }
 .article-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 13.5px; color: var(--on-dark-muted); }
 .article-meta a { color: var(--on-dark); background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; }
-.article-meta .dot { width: 18px; height: 1px; background: currentColor; opacity: .6; }
+.article-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .7; }
 
 .article-body { position: relative; padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 110px); background: var(--paper-grad); color: var(--ink); font-size: 17.5px; line-height: 1.8; }
 .article-body p { color: #1d2638; }

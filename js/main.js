@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BGL Advogados — comportamento do site
+   BGL Advogados: comportamento do site
    Vale para a home e para as páginas internas: cada bloco confere se o
    elemento existe antes de agir. Sem bibliotecas. Respeita
    prefers-reduced-motion.

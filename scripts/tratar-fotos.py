@@ -41,7 +41,7 @@ FOTOS = [
     (16, "escritorio-bonsai", (0.00, 0.120, 1.00, 0.900), 900, "detalhe"),
     (19, "escritorio-quadro", (0.22, 0.240, 0.90, 0.700), 900, "detalhe"),
     (9, "area-empresarial", (0.00, 0.250, 1.00, 0.900), 1100, "detalhe"),
-    (2, "area-trabalhista", (0.00, 0.300, 1.00, 0.850), 1100, "detalhe"),
+    (3, "area-trabalhista", (0.00, 0.240, 0.72, 0.800), 1100, "detalhe"),
     (14, "area-imobiliario", (0.00, 0.150, 1.00, 0.950), 1100, "detalhe"),
     (12, "area-civil", (0.00, 0.100, 1.00, 0.900), 1100, "detalhe"),
     (8, "para-quem", (0.00, 0.120, 1.00, 0.980), 1300, "detalhe"),
