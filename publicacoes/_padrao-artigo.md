@@ -27,6 +27,20 @@ python3 scripts/indexnow.py https://www.bgladvogados.com.br/publicacoes/SLUG.htm
 
 5. Ao retirar um artigo do ar e publicá-lo de novo depois, mantenha o mesmo endereço (slug), para não perder a indexação que ele já tinha.
 
+## Cabeçalho, rodapé e fotos (desde 12/2026)
+
+O cabeçalho, o rodapé, o botão flutuante de WhatsApp e o endereço das fontes não são mais escritos à mão em cada página. Eles ficam em `scripts/aplicar-moldura.py`. Depois de criar um artigo novo, copiando a marcação de um artigo recente, rode:
+
+```bash
+python3 scripts/aplicar-moldura.py
+```
+
+O script pode ser rodado quantas vezes for preciso e só altera as páginas que estiverem diferentes do padrão. Para mudar um link do menu ou um texto do rodapé, edite o script e rode de novo.
+
+A capa do artigo entra como sempre, em `assets/cover-SLUG.jpg`. O escurecimento e o tom azulado das capas são aplicados pela folha de estilos, então a imagem não precisa de tratamento prévio.
+
+As fotos do escritório ficam em `assets/bgl/`, com um nome fixo por função (abertura, area-civil, contato e assim por diante). Para trocá-las, aponte cada nome para a foto nova na lista `FOTOS` de `scripts/tratar-fotos.py` e rode o script; nenhuma página precisa ser editada.
+
 ## Verificações automáticas
 
 As tarefas que abrem páginas do site num navegador automatizado devem bloquear as chamadas a `googletagmanager.com` e `google-analytics.com`, ou abrir o site com `?interno=1`, para não contaminar o GA4.

@@ -29,10 +29,10 @@ FOTO_ABERTURA = {
     "trabalhista-empresarial/index.html": ("area-trabalhista.jpg", 1100, 1283),
     "direito-empresarial/index.html": ("area-empresarial.jpg", 1100, 1072),
     "direito-imobiliario/index.html": ("area-imobiliario.jpg", 1100, 1320),
-    "direito-civel/index.html": ("area-civil.jpg", 1100, 1320),
+    "direito-civel/index.html": ("espaco-cartao.jpg", 1000, 1200),
     "publicacoes/index.html": ("espaco-quadros.jpg", 1600, 1067),
     "advogados/cecilia-galvao/index.html": ("escritorio-bonsai.jpg", 900, 1053),
-    "advogados/thallys-lopo/index.html": ("espaco-tacas.jpg", 1000, 1200),
+    "advogados/thallys-lopo/index.html": ("citacao.jpg", 2000, 1560),
 }
 
 CABECALHO = """<header class="header" id="topo">

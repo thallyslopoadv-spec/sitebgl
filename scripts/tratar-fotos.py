@@ -30,7 +30,6 @@ PRESETS = {
     # retrato: pele e madeira do fundo com cor contida, entorno frio
     "retrato": dict(curva=[0.025, 0.165, 0.385, 0.610, 0.810], cor=0.34, cor_azul=1.0, cor_quente=0.52, azul=0.28, vinheta=0.38),
     # capa: fotos de banco das publicações, claras de origem
-    "capa": dict(curva=[0.025, 0.110, 0.250, 0.420, 0.620], cor=0.16, cor_azul=1.0, cor_quente=0.40, azul=0.46, vinheta=0.42),
 }
 
 # (foto, nome de saída, recorte em frações [esq, topo, dir, base], largura final, preset)
@@ -54,14 +53,6 @@ FOTOS = [
     (11, "contato", (0.00, 0.180, 1.00, 0.900), 1400, "fundo"),
     (37, "cecilia-galvao", (0.02, 0.050, 0.98, 0.870), 900, "retrato"),
     (23, "thallys-lopo", (0.02, 0.020, 0.98, 0.840), 900, "retrato"),
-]
-
-# Capas das publicações (já no repositório, em assets/): recebem o mesmo
-# tratamento para não destoarem das fotos do escritório.
-CAPAS = [
-    ("cover-o-que-conferir-antes-de-assinar-contrato-com-novo-parceiro-comercial.jpg", "capa-parceiro-comercial"),
-    ("cover-notificacao-justica-do-trabalho-empresa.jpg", "capa-notificacao-trabalho"),
-    ("cover-bens-penhorados-na-execucao.jpg", "capa-bens-penhorados"),
 ]
 
 # Retoques pontuais, em frações da foto original: {foto: [((destino), (origem do remendo))]}.
@@ -142,12 +133,6 @@ def main():
         if im.width > largura:
             im = im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS)
         im = tratar(im, **PRESETS[preset])
-        destino = SAIDA / f"{nome}.jpg"
-        im.save(destino, "JPEG", quality=80, progressive=True, optimize=True)
-        print(f"{destino.name:28s} {im.width}x{im.height}  {destino.stat().st_size // 1024} KB")
-    for arquivo, nome in CAPAS:
-        im = Image.open(SAIDA.parent / arquivo).convert("RGB")
-        im = tratar(im, **PRESETS["capa"])
         destino = SAIDA / f"{nome}.jpg"
         im.save(destino, "JPEG", quality=80, progressive=True, optimize=True)
         print(f"{destino.name:28s} {im.width}x{im.height}  {destino.stat().st_size // 1024} KB")
