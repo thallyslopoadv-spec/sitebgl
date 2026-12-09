@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BGL Advogados | Advocacia empresarial e patrimonial em Goiânia</title>
+  <meta name="description" content="Advocacia boutique em Goiânia para empresas, empresários e pessoas com patrimônio relevante. Trabalhista empresarial, contratos, imobiliário e execuções.">
+  <!-- Protótipo de aprovação: não indexar. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <meta name="theme-color" content="#0d1524">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d1524;
+      --navy: #16243d;
+      --paper: #f5f2ec;
+      --stone: #e9e4da;
+      --line: rgba(13, 21, 36, .14);
+      --line-dark: rgba(255, 255, 255, .16);
+      --silver: #b8bccd;
+      --bronze: #9a6b45;
+      --text: #2b3240;
+      --muted: #6b7180;
+      --serif: "Bodoni Moda", "Didot", Georgia, serif;
+      --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --wrap: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-weight: 300; color: var(--text); background: var(--paper); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+
+    /* Tipografia */
+    .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 11.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--bronze); }
+    .eyebrow::before { content: ""; width: 36px; height: 1px; background: currentColor; opacity: .7; }
+    .dark .eyebrow { color: var(--silver); }
+    h1, h2, h3, .serif { font-family: var(--serif); font-weight: 400; color: var(--ink); letter-spacing: -.01em; }
+    h1 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.08; }
+    h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.1; }
+    h3 { font-size: 26px; line-height: 1.2; }
+    em { font-style: italic; }
+    .dark h1, .dark h2, .dark h3 { color: #fff; }
+    .lead { font-size: 19px; line-height: 1.65; color: var(--muted); }
+    .dark .lead { color: rgba(255,255,255,.72); }
+
+    /* Botões e links */
+    .btn { display: inline-flex; align-items: center; gap: 12px; padding: 17px 30px; font-size: 12.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; border: 1px solid transparent; transition: background .25s, color .25s, border-color .25s; cursor: pointer; font-family: var(--sans); }
+    .btn-light { background: #fff; color: var(--ink); }
+    .btn-light:hover { background: var(--stone); }
+    .btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+    .btn-ghost:hover { border-color: #fff; }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-ink:hover { background: var(--navy); }
+    .link { display: inline-flex; gap: 10px; align-items: center; font-size: 12.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid currentColor; }
+    .arrow { transition: transform .25s; }
+    a:hover .arrow { transform: translateX(4px); }
+
+    /* Cabeçalho */
+    .header { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+    .header.scrolled { background: rgba(13,21,36,.96); backdrop-filter: blur(8px); border-color: var(--line-dark); }
+    .header .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    .brand { display: flex; align-items: center; gap: 14px; color: #fff; }
+    .brand img { height: 30px; width: auto; }
+    .brand span { font-size: 10.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--silver); border-left: 1px solid var(--line-dark); padding-left: 14px; line-height: 1.5; }
+    .nav { display: flex; align-items: center; gap: 34px; }
+    .nav a { font-size: 13.5px; color: rgba(255,255,255,.78); transition: color .2s; }
+    .nav a:hover { color: #fff; }
+    .nav .btn { padding: 12px 20px; font-size: 11.5px; color: #fff; }
+    .menu-toggle { display: none; background: none; border: 0; color: #fff; font: 500 11.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+
+    /* Abertura */
+    .hero { position: relative; min-height: 100vh; background: var(--ink); color: #fff; display: grid; grid-template-columns: 1.15fr .85fr; overflow: hidden; }
+    .hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 150px 64px 120px max(24px, calc((100vw - var(--wrap)) / 2)); }
+    .hero-text h1 { margin: 30px 0 30px; max-width: 16ch; }
+    .hero-text .lead { max-width: 33em; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
+    .hero-meta { position: absolute; left: max(24px, calc((100vw - var(--wrap)) / 2)); bottom: 38px; font-size: 12px; letter-spacing: .12em; color: rgba(255,255,255,.5); }
+    .hero-photo { position: relative; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%; filter: brightness(.62) contrast(1.08) saturate(.78); }
+    .hero-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--ink) 0%, rgba(13,21,36,.35) 28%, rgba(13,21,36,0) 60%); }
+    .hero-photo figcaption { position: absolute; z-index: 2; right: 32px; bottom: 34px; text-align: right; font-size: 12px; letter-spacing: .12em; color: rgba(255,255,255,.7); border-right: 1px solid rgba(255,255,255,.5); padding-right: 14px; }
+    .hero-photo figcaption strong { display: block; font: 400 17px var(--serif); letter-spacing: 0; color: #fff; }
+    .monogram { position: absolute; pointer-events: none; opacity: .07; }
+    .hero .monogram { width: 620px; left: -90px; top: -60px; z-index: 1; opacity: .045; }
+
+    /* Seções */
+    section { position: relative; }
+    .pad { padding: 140px 0; }
+    .split { display: grid; grid-template-columns: 5fr 6fr; gap: 90px; align-items: start; }
+    .split h2 { margin-top: 26px; }
+    .prose p + p { margin-top: 22px; }
+    .prose p:first-child { font-family: var(--serif); font-size: 25px; line-height: 1.45; color: var(--ink); }
+    .rule { height: 1px; background: var(--line); }
+
+    /* Compromissos */
+    .principles { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 90px; border-top: 1px solid var(--line); }
+    .principle { padding: 40px 34px 10px 0; }
+    .principle + .principle { padding-left: 34px; border-left: 1px solid var(--line); }
+    .num { font-family: var(--serif); font-size: 15px; color: var(--bronze); letter-spacing: .06em; }
+    .principle h3 { font-size: 23px; margin: 22px 0 14px; }
+    .principle p { font-size: 15.5px; color: var(--muted); }
+
+    /* Banda */
+    .band { background: var(--ink); color: #fff; padding: 130px 0; text-align: center; overflow: hidden; }
+    .band blockquote { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 48px); line-height: 1.25; max-width: 20ch; margin: 0 auto; position: relative; z-index: 2; }
+    .band cite { display: block; margin-top: 30px; font: 500 11.5px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--silver); font-style: normal; }
+    .band .monogram { width: 900px; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: .05; }
+
+    /* Atuação */
+    .fronts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 80px; border-top: 1px solid var(--line); }
+    .front { padding: 52px 56px 30px 0; }
+    .front + .front { padding: 52px 0 30px 56px; border-left: 1px solid var(--line); }
+    .front-head { display: flex; align-items: baseline; gap: 20px; }
+    .roman { font-family: var(--serif); font-style: italic; font-size: 40px; color: var(--bronze); line-height: 1; }
+    .front-head h3 { font-size: 34px; }
+    .front-by { margin: 14px 0 34px; font-size: 13px; letter-spacing: .1em; color: var(--muted); }
+    .front-by a { color: var(--ink); border-bottom: 1px solid var(--line); }
+    .area { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding: 28px 0; border-top: 1px solid var(--line); transition: padding .3s; }
+    .area:hover { padding-left: 10px; }
+    .area h4 { font: 400 23px var(--serif); color: var(--ink); margin-bottom: 8px; }
+    .area p { font-size: 15.5px; color: var(--muted); max-width: 34em; }
+    .area .arrow { align-self: center; font-size: 20px; color: var(--ink); }
+
+    /* Para quem */
+    .audience { background: var(--stone); }
+    .aud-grid { display: grid; grid-template-columns: 1.1fr .9fr; margin-top: 80px; }
+    .aud { padding: 60px 56px; }
+    .aud-main { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+    .aud-main .monogram { width: 520px; right: -150px; bottom: -120px; opacity: .06; }
+    .aud-second { background: var(--paper); }
+    .aud h3 { font-size: 34px; margin: 18px 0 14px; }
+    .aud > p { font-size: 16px; color: var(--muted); max-width: 30em; }
+    .aud-main > p { color: rgba(255,255,255,.66); }
+    .aud ul { list-style: none; margin-top: 40px; }
+    .aud li { display: flex; gap: 18px; padding: 17px 0; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink); }
+    .aud-main li { border-color: var(--line-dark); color: #fff; }
+    .aud li span { font: 400 14px var(--serif); color: var(--bronze); min-width: 22px; }
+    .aud-main li span { color: var(--silver); }
+    .aud-note { margin-top: 34px; font-size: 15px; color: var(--muted); text-align: center; }
+    .aud-note a { color: var(--ink); border-bottom: 1px solid var(--ink); }
+
+    /* Sócios */
+    .partner { display: grid; grid-template-columns: 5fr 7fr; gap: 90px; align-items: center; margin-top: 90px; }
+    .partner.rev { grid-template-columns: 7fr 5fr; }
+    .partner.rev .portrait { order: 2; }
+    .portrait { position: relative; }
+    .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(.9); }
+    .portrait::after { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--bronze); opacity: .45; z-index: -1; }
+    .partner.rev .portrait::after { inset: 22px 22px -22px -22px; }
+    .partner .role { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); margin-bottom: 18px; }
+    .partner h3 { font-size: clamp(40px, 4vw, 56px); line-height: 1.05; }
+    .partner .areas { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--muted); margin: 18px 0 30px; }
+    .partner .bio p { font-size: 16.5px; }
+    .partner .bio p + p { margin-top: 16px; }
+    .partner .cred { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+    .partner .link { margin-top: 36px; color: var(--ink); }
+
+    /* Publicações */
+    .pubs { background: #fff; }
+    .pub-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
+    .pub-list { margin-top: 70px; border-top: 1px solid var(--line); }
+    .pub { display: grid; grid-template-columns: 170px 1fr 220px 30px; gap: 40px; align-items: center; padding: 34px 0; border-bottom: 1px solid var(--line); transition: background .25s; }
+    .pub:hover { background: var(--paper); }
+    .pub img { width: 170px; aspect-ratio: 3 / 2; object-fit: cover; filter: saturate(.75) brightness(.92); }
+    .pub .tag { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze); margin-bottom: 10px; }
+    .pub h4 { font: 400 24px/1.3 var(--serif); color: var(--ink); }
+    .pub .by { font-size: 14px; color: var(--muted); }
+    .pub .arrow { font-size: 20px; color: var(--ink); }
+
+    /* Escritório */
+    .office { background: var(--ink); color: #fff; overflow: hidden; }
+    .office-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 18px; margin-top: 70px; align-items: start; }
+    .office-grid figure { position: relative; overflow: hidden; }
+    .office-grid img { width: 100%; height: 520px; object-fit: cover; filter: brightness(.82) saturate(.85); transition: transform .8s; }
+    .office-grid figure:hover img { transform: scale(1.03); }
+    .office-grid figure:nth-child(2) { margin-top: 70px; }
+    .office-grid figure:nth-child(2) img, .office-grid figure:nth-child(3) img { height: 450px; }
+    .office-grid figcaption { position: absolute; left: 0; bottom: 0; padding: 12px 18px; background: rgba(13,21,36,.82); font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--silver); }
+    .office-addr { display: flex; justify-content: space-between; gap: 40px; margin-top: 56px; padding-top: 30px; border-top: 1px solid var(--line-dark); font-size: 15px; color: rgba(255,255,255,.7); }
+    .office-addr strong { display: block; font: 400 21px var(--serif); color: #fff; margin-bottom: 6px; }
+
+    /* Contato */
+    .contact-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 90px; }
+    .contact-info { margin-top: 44px; }
+    .contact-info div { padding: 18px 0; border-top: 1px solid var(--line); }
+    .contact-info small { display: block; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .contact-info a, .contact-info span { font-family: var(--serif); font-size: 20px; color: var(--ink); }
+    form { background: #fff; padding: 52px; border: 1px solid var(--line); }
+    form h3 { font-size: 28px; margin-bottom: 8px; }
+    form > p { font-size: 15px; color: var(--muted); margin-bottom: 30px; }
+    fieldset { border: 0; margin-bottom: 26px; }
+    legend, label { display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choices label { margin: 0; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 15px; cursor: pointer; }
+    .choices input { position: absolute; opacity: 0; }
+    .choices span { display: block; padding: 15px 18px; border: 1px solid var(--line); transition: border-color .2s, background .2s; }
+    .choices input:checked + span { border-color: var(--ink); background: var(--paper); }
+    .choices input:focus-visible + span { outline: 2px solid var(--bronze); outline-offset: 2px; }
+    select, textarea, input[type=text] { width: 100%; padding: 15px 18px; border: 1px solid var(--line); background: #fff; font: 300 16px var(--sans); color: var(--ink); border-radius: 0; appearance: none; }
+    select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+    select { padding-right: 46px; }
+    textarea { min-height: 120px; resize: vertical; }
+    select:focus, textarea:focus, input[type=text]:focus { outline: none; border-color: var(--ink); }
+    .field { margin-bottom: 24px; }
+    form .btn { width: 100%; justify-content: center; margin-top: 6px; }
+    .form-note { margin-top: 16px; font-size: 13px; color: var(--muted); text-align: center; }
+
+    /* Rodapé */
+    .footer { background: var(--ink); color: rgba(255,255,255,.6); padding: 90px 0 40px; font-size: 14.5px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 50px; padding-bottom: 60px; border-bottom: 1px solid var(--line-dark); }
+    .footer img { height: 64px; width: auto; margin-bottom: 24px; }
+    .footer h5 { font: 500 11.5px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--silver); margin-bottom: 20px; }
+    .footer li { list-style: none; margin-bottom: 10px; }
+    .footer a:hover { color: #fff; }
+    .footer-legal { padding-top: 30px; font-size: 12.5px; line-height: 1.7; color: rgba(255,255,255,.42); }
+    .footer-legal p + p { margin-top: 8px; }
+
+    /* Entrada suave */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+    /* Responsivo */
+    @media (max-width: 1080px) {
+      .nav { display: none; }
+      .nav.open { display: flex; position: absolute; top: 84px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 22px; padding: 30px 24px 40px; background: var(--ink); border-top: 1px solid var(--line-dark); }
+      .menu-toggle { display: block; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-photo { position: absolute; inset: 0; }
+      .hero-photo::before { background: linear-gradient(180deg, rgba(13,21,36,.55) 0%, rgba(13,21,36,.88) 60%, var(--ink) 100%); }
+      .hero-photo figcaption { display: none; }
+      .hero-text { padding: 140px 24px 120px; }
+      .split, .contact-grid, .partner, .partner.rev { grid-template-columns: 1fr; gap: 50px; }
+      .partner.rev .portrait { order: 0; }
+      .portrait { max-width: 440px; }
+      .portrait::after, .partner.rev .portrait::after { inset: 16px -12px -16px 16px; }
+      .split .lead { margin-top: 0 !important; }
+      .principles { grid-template-columns: 1fr 1fr; }
+      .principle:nth-child(3) { padding-left: 0; border-left: 0; }
+      .principle:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .fronts, .aud-grid { grid-template-columns: 1fr; }
+      .front, .front + .front { padding: 44px 0 20px; border-left: 0; }
+      .front + .front { border-top: 1px solid var(--line); }
+      .pub { grid-template-columns: 120px 1fr 30px; gap: 24px; }
+      .pub img { width: 120px; }
+      .pub .by { display: none; }
+      .office-grid { grid-template-columns: 1fr 1fr; }
+      .office-grid figure:first-child { grid-column: 1 / -1; }
+      .office-grid figure:nth-child(2) { margin-top: 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .pad { padding: 96px 0; }
+      .brand span { display: none; }
+      .principles { grid-template-columns: 1fr; }
+      .principle, .principle + .principle { padding: 34px 0 10px; border-left: 0; }
+      .principle + .principle { border-top: 1px solid var(--line); }
+      .aud { padding: 44px 28px; }
+      .pub { grid-template-columns: 1fr 24px; }
+      .pub img { display: none; }
+      .pub-head { flex-direction: column; align-items: flex-start; }
+      .office-grid { grid-template-columns: 1fr; }
+      .office-grid img, .office-grid figure:nth-child(2) img, .office-grid figure:nth-child(3) img { height: 380px; }
+      .office-addr { flex-direction: column; }
+      form { padding: 34px 24px; }
+      .choices { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="topo">
+    <div class="wrap">
+      <a class="brand" href="#topo" aria-label="BGL Advogados, início">
+        <img src="../assets/logo-mark.png" alt="BGL" width="47" height="30">
+        <span>Brito Galvão<br>&amp; Lopo Advogados</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#escritorio">O escritório</a>
+        <a href="#atuacao">Atuação</a>
+        <a href="#para-quem">Para quem atuamos</a>
+        <a href="#socios">Sócios</a>
+        <a href="#publicacoes">Publicações</a>
+        <a class="btn btn-ghost" href="#contato">Agendar conversa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Abertura -->
+    <section class="hero dark">
+      <div class="hero-text">
+        <p class="eyebrow">Advocacia boutique · Goiânia</p>
+        <h1>Direito empresarial e patrimonial, conduzido <em>caso a caso.</em></h1>
+        <p class="lead">Assessoramos empresas, empresários e pessoas com patrimônio relevante em decisões e conflitos que exigem rigor técnico e a atenção direta dos sócios.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#contato">Agendar uma conversa</a>
+          <a class="btn btn-ghost" href="#atuacao">Conhecer a atuação <span class="arrow">→</span></a>
+        </div>
+        <p class="hero-meta">Sociedade inscrita na OAB/GO sob o n. 9.952</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="../assets/office-hero.jpg" alt="Sala de reuniões da BGL Advogados em Goiânia" width="1200" height="1800">
+        <figcaption><strong>Edifício Terra Office</strong>Jardim América · Goiânia</figcaption>
+      </figure>
+      <img class="monogram" src="../assets/logo-mark.png" alt="" aria-hidden="true">
+    </section>
+
+    <!-- O escritório -->
+    <section class="pad" id="escritorio">
+      <div class="wrap">
+        <div class="split reveal">
+          <div>
+            <p class="eyebrow">O escritório</p>
+            <h2>Uma advocacia que não trabalha <em>em escala.</em></h2>
+          </div>
+          <div class="prose">
+            <p>A BGL foi fundada por Cecília Galvão e Thallys Lopo para atender poucos clientes, com a profundidade que cada caso exige.</p>
+            <p>Não trabalhamos com peças padronizadas. Cada demanda é estudada a partir dos documentos e do contexto de quem nos procura, e a estratégia é construída para aquele caso, e não adaptada de outro.</p>
+            <p>Os sócios conduzem pessoalmente cada atendimento. O cliente sabe quem cuida da sua demanda, acompanha de perto o que acontece com ela e fala diretamente com quem decide.</p>
+          </div>
+        </div>
+
+        <div class="principles reveal">
+          <div class="principle">
+            <span class="num">01</span>
+            <h3>Condução artesanal</h3>
+            <p>Peças, pareceres e contratos redigidos para o caso concreto, nunca a partir de um modelo genérico.</p>
+          </div>
+          <div class="principle">
+            <span class="num">02</span>
+            <h3>Rigor técnico</h3>
+            <p>Nenhuma posição é tomada antes da leitura completa dos documentos e do entendimento dos tribunais sobre o tema.</p>
+          </div>
+          <div class="principle">
+            <span class="num">03</span>
+            <h3>Acesso direto aos sócios</h3>
+            <p>Comunicação próxima e transparente, com acompanhamento contínuo de cada etapa da demanda.</p>
+          </div>
+          <div class="principle">
+            <span class="num">04</span>
+            <h3>Visão de negócio</h3>
+            <p>Cada decisão jurídica é avaliada pelos efeitos que terá sobre a empresa e o patrimônio do cliente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda -->
+    <section class="band dark" aria-label="Citação">
+      <img class="monogram" src="../assets/logo-mark.png" alt="" aria-hidden="true">
+      <blockquote class="reveal">O direito é a base que sustenta o que você construiu.<cite>BGL Advogados</cite></blockquote>
+    </section>
+
+    <!-- Atuação -->
+    <section class="pad" id="atuacao">
+      <div class="wrap">
+        <div class="split reveal">
+          <div>
+            <p class="eyebrow">Atuação</p>
+            <h2>Duas frentes, <em>uma mesma leitura</em> do negócio e do patrimônio.</h2>
+          </div>
+          <p class="lead" style="margin-top:44px">A empresa, os imóveis e o que está em risco numa execução costumam ser partes da mesma história. Por isso as duas frentes da BGL trabalham em conjunto, cada uma conduzida diretamente por um dos sócios.</p>
+        </div>
+
+        <div class="fronts reveal">
+          <div class="front">
+            <div class="front-head"><span class="roman">I.</span><h3>Empresas</h3></div>
+            <p class="front-by">Conduzida por <a href="../advogados/cecilia-galvao/">Cecília Galvão</a></p>
+            <a class="area" href="../trabalhista-empresarial/">
+              <div><h4>Trabalhista Empresarial</h4><p>Defesa de empresas em reclamações trabalhistas e auditoria preventiva da rotina de pessoal, exclusivamente do lado do empregador.</p></div>
+              <span class="arrow">→</span>
+            </a>
+            <a class="area" href="../direito-empresarial/">
+              <div><h4>Direito Empresarial</h4><p>Contratos empresariais, parcerias, representação comercial, confidencialidade e não concorrência.</p></div>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+          <div class="front">
+            <div class="front-head"><span class="roman">II.</span><h3>Patrimônio</h3></div>
+            <p class="front-by">Conduzida por <a href="../advogados/thallys-lopo/">Thallys Lopo</a></p>
+            <a class="area" href="../direito-imobiliario/">
+              <div><h4>Direito Imobiliário</h4><p>Análise e negociação de contratos de compra e venda e conflitos com construtoras e incorporadoras.</p></div>
+              <span class="arrow">→</span>
+            </a>
+            <a class="area" href="../direito-civel/">
+              <div><h4>Direito Civil</h4><p>Defesa em execuções, desbloqueio de valores, cobrança e indenizações.</p></div>
+              <span class="arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para quem atuamos -->
+    <section class="pad audience" id="para-quem">
+      <div class="wrap">
+        <div class="split reveal">
+          <div>
+            <p class="eyebrow">Para quem atuamos</p>
+            <h2>Para empresas. E para quem tem <em>patrimônio em jogo.</em></h2>
+          </div>
+          <p class="lead" style="margin-top:44px">A maior parte do nosso trabalho é com negócios estabelecidos e seus sócios. Também atendemos pessoas físicas, em decisões e conflitos patrimoniais de maior relevância.</p>
+        </div>
+
+        <div class="aud-grid reveal">
+          <div class="aud aud-main dark">
+            <img class="monogram" src="../assets/logo-mark.png" alt="" aria-hidden="true">
+            <p class="eyebrow">01</p>
+            <h3>Empresas e empresários</h3>
+            <p>Assessoria pontual ou contínua, do contrato à defesa judicial.</p>
+            <ul>
+              <li><span>i.</span>Empresas com equipe própria e rotina de pessoal</li>
+              <li><span>ii.</span>Sócios e administradores</li>
+              <li><span>iii.</span>Empresas com relações comerciais recorrentes</li>
+              <li><span>iv.</span>Empresas e empresários em processos de execução</li>
+            </ul>
+          </div>
+          <div class="aud aud-second">
+            <p class="eyebrow">02</p>
+            <h3>Pessoas físicas</h3>
+            <p>Em decisões e conflitos patrimoniais relevantes.</p>
+            <ul>
+              <li><span>i.</span>Compradores de imóveis de maior valor</li>
+              <li><span>ii.</span>Compradores em conflito com construtoras</li>
+              <li><span>iii.</span>Proprietários e investidores imobiliários</li>
+              <li><span>iv.</span>Pessoas com bens penhorados ou valores bloqueados</li>
+            </ul>
+          </div>
+        </div>
+        <p class="aud-note reveal">Não encontrou o seu perfil? <a href="#contato">Conte o contexto</a> e indicamos se a BGL é o escritório adequado para o caso.</p>
+      </div>
+    </section>
+
+    <!-- Sócios -->
+    <section class="pad" id="socios">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow">Sócios</p>
+          <h2 style="margin-top:26px">Quem conduz <em>o seu caso.</em></h2>
+        </div>
+
+        <article class="partner reveal">
+          <figure class="portrait"><img src="../assets/cecilia-galvao.jpg" alt="Cecília Galvão, sócia-fundadora da BGL Advogados" width="900" height="1125" loading="lazy"></figure>
+          <div>
+            <p class="role">Sócia-fundadora · OAB/GO 72.929</p>
+            <h3>Cecília Galvão</h3>
+            <p class="areas">Direito Empresarial e Trabalhista Empresarial</p>
+            <div class="bio">
+              <p>Atua nos âmbitos consultivo e contencioso, com foco na estruturação jurídica das empresas, na prevenção de passivos e na defesa dos interesses empresariais.</p>
+              <p>Na BGL, conduz a frente dedicada às empresas, aliando prevenção de conflitos à defesa de seus interesses.</p>
+            </div>
+            <p class="cred">Bacharel em Direito pela PUC Goiás · Pesquisadora do CNPq · Honra ao Mérito acadêmico</p>
+            <a class="link" href="../advogados/cecilia-galvao/">Trajetória completa <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="partner rev reveal">
+          <figure class="portrait"><img src="../assets/thallys-lopo.jpg" alt="Thallys Lopo, sócio-fundador da BGL Advogados" width="900" height="1125" loading="lazy"></figure>
+          <div>
+            <p class="role">Sócio-fundador · OAB/GO 75.672</p>
+            <h3>Thallys Lopo</h3>
+            <p class="areas">Direito Civil e Direito Imobiliário</p>
+            <div class="bio">
+              <p>Atua nos âmbitos consultivo e contencioso, em questões contratuais, obrigações, responsabilidade civil, negócios imobiliários e demandas patrimoniais.</p>
+              <p>Na BGL, conduz a frente patrimonial, a partir de uma visão integrada dos aspectos jurídicos, patrimoniais e negociais de cada caso.</p>
+            </div>
+            <p class="cred">Bacharel em Direito pela PUC Goiás</p>
+            <a class="link" href="../advogados/thallys-lopo/">Trajetória completa <span class="arrow">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Publicações -->
+    <section class="pad pubs" id="publicacoes">
+      <div class="wrap">
+        <div class="pub-head reveal">
+          <div>
+            <p class="eyebrow">Publicações</p>
+            <h2 style="margin-top:26px">Conteúdo para <em>quem decide.</em></h2>
+          </div>
+          <a class="link" href="../publicacoes/" style="color:var(--ink)">Todas as publicações <span class="arrow">→</span></a>
+        </div>
+        <div class="pub-list reveal">
+          <a class="pub" href="../publicacoes/o-que-conferir-antes-de-assinar-contrato-com-novo-parceiro-comercial.html">
+            <img src="../assets/cover-o-que-conferir-antes-de-assinar-contrato-com-novo-parceiro-comercial.jpg" alt="" loading="lazy">
+            <div><p class="tag">Direito Empresarial</p><h4>Novo parceiro comercial: o que conferir antes de assinar o contrato?</h4></div>
+            <p class="by">Cecília Galvão<br>03/12/2026</p>
+            <span class="arrow">→</span>
+          </a>
+          <a class="pub" href="../publicacoes/notificacao-justica-do-trabalho-empresa.html">
+            <img src="../assets/cover-notificacao-justica-do-trabalho-empresa.jpg" alt="" loading="lazy">
+            <div><p class="tag">Trabalhista Empresarial</p><h4>Chegou notificação da Justiça do Trabalho: o que a empresa faz nos primeiros dias</h4></div>
+            <p class="by">Cecília Galvão<br>19/11/2026</p>
+            <span class="arrow">→</span>
+          </a>
+          <a class="pub" href="../publicacoes/bens-penhorados-na-execucao.html">
+            <img src="../assets/cover-bens-penhorados-na-execucao.jpg" alt="" loading="lazy">
+            <div><p class="tag">Direito Civil</p><h4>Bens penhorados na execução: o que ainda pode ser discutido</h4></div>
+            <p class="by">Thallys Lopo<br>11/11/2026</p>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Escritório -->
+    <section class="pad office dark" aria-labelledby="t-escritorio">
+      <div class="wrap">
+        <div class="split reveal">
+          <div>
+            <p class="eyebrow">O espaço</p>
+            <h2 id="t-escritorio">Um ambiente reservado para <em>conversas reservadas.</em></h2>
+          </div>
+          <p class="lead" style="margin-top:44px">Recebemos os clientes com hora marcada, em sala própria no Jardim América. Também conduzimos reuniões por videoconferência.</p>
+        </div>
+        <div class="office-grid reveal">
+          <figure><img src="../assets/gallery-reuniao.jpg" alt="Sala de reuniões" loading="lazy"><figcaption>Sala de reuniões</figcaption></figure>
+          <figure><img src="../assets/gallery-espera.jpg" alt="Espaço de espera" loading="lazy"><figcaption>Recepção</figcaption></figure>
+          <figure><img src="../assets/gallery-titulos.jpg" alt="Formação e títulos dos sócios" loading="lazy"><figcaption>Formação</figcaption></figure>
+        </div>
+        <div class="office-addr reveal">
+          <div><strong>Edifício Terra Office</strong>Avenida C4, Qd. 49, Lt. 1 a 14, Sala 1301-A · Jardim América, Goiânia/GO · 74265-040</div>
+          <div><strong>Atendimento</strong>Segunda a sexta, das 9h às 18h, com hora marcada</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="pad" id="contato">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <p class="eyebrow">Contato</p>
+          <h2 style="margin-top:26px">Comece por uma <em>conversa.</em></h2>
+          <p class="lead" style="margin-top:26px">Conte o contexto em poucas linhas. Os sócios avaliam a demanda e retornam indicando o caminho possível e se a BGL é o escritório adequado para o caso.</p>
+          <div class="contact-info">
+            <div><small>WhatsApp e telefone</small><a href="https://wa.me/5562992509988">(62) 99250-9988</a></div>
+            <div><small>E-mail</small><a href="mailto:contato@bgladvogados.com.br">contato@bgladvogados.com.br</a></div>
+            <div><small>Instagram</small><a href="https://www.instagram.com/bgladvogados_/">@bgladvogados_</a></div>
+          </div>
+        </div>
+
+        <form class="reveal" id="triagem" novalidate>
+          <h3>Apresente a sua demanda</h3>
+          <p>A mensagem segue pelo WhatsApp do escritório, já organizada.</p>
+          <fieldset>
+            <legend>Quem procura a BGL</legend>
+            <div class="choices">
+              <label><input type="radio" name="perfil" value="Empresa ou empresário" checked><span>Empresa ou empresário</span></label>
+              <label><input type="radio" name="perfil" value="Pessoa física"><span>Pessoa física</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option>Reclamação ou auditoria trabalhista</option>
+              <option>Contratos e relações comerciais</option>
+              <option>Compra de imóvel ou conflito com construtora</option>
+              <option>Execução, bloqueio ou penhora</option>
+              <option>Cobrança ou indenização</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="contexto">Contexto, em poucas linhas</label>
+            <textarea id="contexto" name="contexto" placeholder="O que aconteceu, o que está em jogo e se há prazo correndo."></textarea>
+          </div>
+          <button class="btn btn-ink" type="submit">Enviar pelo WhatsApp <span class="arrow">→</span></button>
+          <p class="form-note">Nada é armazenado no site. Retornamos em horário comercial.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="../assets/logo-bgl.png" alt="BGL Advogados, Brito Galvão & Lopo Advogados" width="89" height="64" loading="lazy">
+          <p>Advocacia boutique em Goiânia, para empresas, empresários e pessoas com patrimônio relevante.</p>
+        </div>
+        <div>
+          <h5>Atuação</h5>
+          <ul>
+            <li><a href="../trabalhista-empresarial/">Trabalhista Empresarial</a></li>
+            <li><a href="../direito-empresarial/">Direito Empresarial</a></li>
+            <li><a href="../direito-imobiliario/">Direito Imobiliário</a></li>
+            <li><a href="../direito-civel/">Direito Civil</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Escritório</h5>
+          <ul>
+            <li><a href="#escritorio">O escritório</a></li>
+            <li><a href="#socios">Sócios</a></li>
+            <li><a href="../publicacoes/">Publicações</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Endereço</h5>
+          <p>Edifício Terra Office, Sala 1301-A<br>Avenida C4, Qd. 49, Lt. 1 a 14<br>Jardim América, Goiânia/GO<br>74265-040</p>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>© 2026 BGL Advogados · Brito Galvão &amp; Lopo Advogados · Sociedade inscrita na OAB/GO sob o n. 9.952.</p>
+        <p>Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cabeçalho sólido após a rolagem
+    var header = document.querySelector('.header');
+    function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Menu no celular
+    var toggle = document.querySelector('.menu-toggle'), nav = document.getElementById('nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+      if (open) header.classList.add('scrolled'); else onScroll();
+    });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
+
+    // Entrada suave das seções
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    // Triagem: monta a mensagem e abre o WhatsApp
+    document.getElementById('triagem').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var perfil = f.perfil.value, assunto = f.assunto.value, nome = f.nome.value.trim(), contexto = f.contexto.value.trim();
+      var msg = 'Olá, vim pelo site da BGL.' + (nome ? '\nNome: ' + nome : '') + '\nPerfil: ' + perfil + '\nAssunto: ' + assunto + (contexto ? '\nContexto: ' + contexto : '');
+      window.open('https://wa.me/5562992509988?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
