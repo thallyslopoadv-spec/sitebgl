@@ -21,43 +21,50 @@ AZUL = np.array([0.055, 0.085, 0.160])  # azul quase preto do site
 # Curvas de tom (entrada -> saída). Quanto mais baixa a ponta direita,
 # mais escura e menos contrastada fica a imagem.
 PRESETS = {
-    # ambiente: bem escuro, pouca cor
-    "ambiente": dict(curva=[0.035, 0.150, 0.330, 0.520, 0.700], cor=0.50, azul=0.42, vinheta=0.38),
-    # cena com pessoas: preserva o rosto, escurece o entorno
-    "cena": dict(curva=[0.030, 0.170, 0.385, 0.600, 0.790], cor=0.60, azul=0.34, vinheta=0.34),
-    # abertura: um pouco mais clara nos meios-tons, para os rostos lerem bem
-    "abertura": dict(curva=[0.030, 0.185, 0.425, 0.650, 0.830], cor=0.62, azul=0.30, vinheta=0.30),
-    # retrato: tratamento leve, pele natural
-    "retrato": dict(curva=[0.025, 0.190, 0.430, 0.670, 0.860], cor=0.66, azul=0.26, vinheta=0.26),
+    # detalhe: madeira e luz quente viram grafite; só o azul conserva a cor
+    "detalhe": dict(curva=[0.025, 0.125, 0.300, 0.505, 0.740], cor=0.15, cor_azul=0.92, azul=0.48, vinheta=0.40),
+    # abertura: o mesmo tratamento, um pouco mais aberto nos meios-tons
+    "abertura": dict(curva=[0.025, 0.140, 0.335, 0.555, 0.780], cor=0.15, cor_azul=0.92, azul=0.46, vinheta=0.34),
+    # fundo: bem escuro, para ficar atrás de texto
+    "fundo": dict(curva=[0.020, 0.095, 0.230, 0.400, 0.600], cor=0.10, cor_azul=0.85, azul=0.55, vinheta=0.45),
+    # retrato: pele discreta, madeira do fundo quase sem cor, entorno frio
+    "retrato": dict(curva=[0.025, 0.165, 0.385, 0.610, 0.810], cor=0.26, cor_azul=0.90, azul=0.36, vinheta=0.38),
+    # capa: fotos de banco das publicações, claras de origem
+    "capa": dict(curva=[0.025, 0.110, 0.250, 0.420, 0.620], cor=0.12, cor_azul=0.85, azul=0.52, vinheta=0.42),
 }
 
 # (foto, nome de saída, recorte em frações [esq, topo, dir, base], largura final, preset)
 FOTOS = [
-    (42, "abertura", (0.00, 0.185, 1.00, 0.800), 2000, "abertura"),
-    (42, "abertura-vertical", (0.00, 0.160, 1.00, 0.930), 1100, "abertura"),
-    (3, "escritorio-sala", (0.00, 0.200, 1.00, 0.960), 1400, "ambiente"),
-    (13, "escritorio-diploma", (0.00, 0.000, 1.00, 0.860), 900, "ambiente"),
-    (9, "area-empresarial", (0.00, 0.120, 1.00, 0.920), 1000, "ambiente"),
-    (41, "area-trabalhista", (0.00, 0.230, 1.00, 0.900), 1000, "cena"),
-    (14, "area-imobiliario", (0.00, 0.100, 1.00, 0.900), 1000, "ambiente"),
-    (29, "area-civil", (0.00, 0.100, 1.00, 0.900), 1000, "cena"),
-    (44, "para-quem", (0.00, 0.150, 1.00, 0.900), 1200, "cena"),
-    (15, "citacao", (0.00, 0.180, 1.00, 0.700), 2000, "ambiente"),
-    (35, "cecilia-galvao", (0.04, 0.060, 0.96, 0.920), 900, "retrato"),
-    (21, "thallys-lopo", (0.04, 0.110, 0.96, 0.970), 900, "retrato"),
-    (7, "espaco-quadros", (0.00, 0.000, 1.00, 1.000), 1400, "ambiente"),
-    (16, "espaco-bonsai", (0.00, 0.100, 1.00, 0.900), 900, "ambiente"),
-    (11, "espaco-cartao", (0.00, 0.100, 1.00, 0.900), 900, "ambiente"),
-    (5, "espaco-diplomas", (0.00, 0.050, 1.00, 0.850), 900, "ambiente"),
-    (4, "espaco-poltrona", (0.00, 0.150, 1.00, 0.950), 900, "ambiente"),
-    (50, "contato", (0.00, 0.200, 1.00, 0.800), 1400, "cena"),
+    (10, "abertura", (0.00, 0.300, 1.00, 0.900), 2000, "abertura"),
+    (10, "abertura-vertical", (0.00, 0.200, 1.00, 0.930), 1100, "abertura"),
+    (13, "escritorio-diploma", (0.00, 0.000, 1.00, 0.900), 1300, "detalhe"),
+    (16, "escritorio-bonsai", (0.00, 0.120, 1.00, 0.900), 900, "detalhe"),
+    (9, "area-empresarial", (0.00, 0.250, 1.00, 0.900), 1100, "detalhe"),
+    (3, "area-trabalhista", (0.00, 0.280, 1.00, 0.900), 1100, "detalhe"),
+    (14, "area-imobiliario", (0.00, 0.150, 1.00, 0.950), 1100, "detalhe"),
+    (12, "area-civil", (0.00, 0.100, 1.00, 0.900), 1100, "detalhe"),
+    (8, "para-quem", (0.00, 0.120, 1.00, 0.980), 1300, "detalhe"),
+    (15, "citacao", (0.00, 0.180, 1.00, 0.700), 2000, "fundo"),
+    (7, "espaco-quadros", (0.00, 0.000, 1.00, 1.000), 1600, "detalhe"),
+    (6, "espaco-cartao", (0.00, 0.100, 1.00, 0.900), 1000, "detalhe"),
+    (18, "espaco-tacas", (0.00, 0.100, 1.00, 0.900), 1000, "detalhe"),
+    (4, "espaco-poltrona", (0.00, 0.150, 1.00, 0.950), 1000, "detalhe"),
+    (5, "espaco-diplomas", (0.00, 0.050, 1.00, 0.850), 1000, "detalhe"),
+    (11, "contato", (0.00, 0.180, 1.00, 0.900), 1400, "fundo"),
+    (37, "cecilia-galvao", (0.02, 0.050, 0.98, 0.870), 900, "retrato"),
+    (23, "thallys-lopo", (0.02, 0.020, 0.98, 0.840), 900, "retrato"),
 ]
 
-# Retoques pontuais, em frações da foto original: (destino), (origem do remendo).
-# BGL-42: a TV exibia o aviso "Modo demonstração" no canto da tela.
-RETOQUES = {
-    42: [((0.545, 0.4565, 0.606, 0.4755), (0.545, 0.4370, 0.606, 0.4560))],
-}
+# Capas das publicações (já no repositório, em assets/): recebem o mesmo
+# tratamento para não destoarem das fotos do escritório.
+CAPAS = [
+    ("cover-o-que-conferir-antes-de-assinar-contrato-com-novo-parceiro-comercial.jpg", "capa-parceiro-comercial"),
+    ("cover-notificacao-justica-do-trabalho-empresa.jpg", "capa-notificacao-trabalho"),
+    ("cover-bens-penhorados-na-execucao.jpg", "capa-bens-penhorados"),
+]
+
+# Retoques pontuais, em frações da foto original: {foto: [((destino), (origem do remendo))]}.
+RETOQUES = {}
 
 
 def retocar(im, numero):
@@ -75,17 +82,24 @@ def retocar(im, numero):
     return im
 
 
-def tratar(im, curva, cor, azul, vinheta, semente=7):
+def tratar(im, curva, cor, azul, vinheta, cor_azul=None, semente=7):
     a = np.asarray(im, dtype=np.float32) / 255.0
-    lum = (a * np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)).sum(axis=2, keepdims=True)
+    pesos = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    lum = (a * pesos).sum(axis=2, keepdims=True)
 
-    # 1. retira parte da cor (cor=1 mantém tudo, cor=0 vira preto e branco)
+    # 1. retira parte da cor (cor=1 mantém tudo, cor=0 vira preto e branco).
+    #    Com cor_azul, o que já é azul na foto (cartão, parede, tela) conserva
+    #    a cor, e só os tons quentes da madeira e da luz são retirados.
+    if cor_azul is not None:
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        quanto_azul = np.clip((b - np.maximum(r, g)) * 6.0 + 0.15, 0.0, 1.0)[..., None]
+        cor = cor + (cor_azul - cor) * quanto_azul
     a = lum + (a - lum) * cor
 
     # 2. curva de tom: escurece e achata o contraste
     xs = np.linspace(0.0, 1.0, len(curva))
     a = np.interp(a, xs, curva).astype(np.float32)
-    lum = (a * np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)).sum(axis=2, keepdims=True)
+    lum = (a * pesos).sum(axis=2, keepdims=True)
 
     # 3. sombras e meios-tons puxados para o azul do logotipo
     peso = azul * (1.0 - lum) ** 1.4
@@ -119,6 +133,12 @@ def main():
         if im.width > largura:
             im = im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS)
         im = tratar(im, **PRESETS[preset])
+        destino = SAIDA / f"{nome}.jpg"
+        im.save(destino, "JPEG", quality=80, progressive=True, optimize=True)
+        print(f"{destino.name:28s} {im.width}x{im.height}  {destino.stat().st_size // 1024} KB")
+    for arquivo, nome in CAPAS:
+        im = Image.open(SAIDA.parent / arquivo).convert("RGB")
+        im = tratar(im, **PRESETS["capa"])
         destino = SAIDA / f"{nome}.jpg"
         im.save(destino, "JPEG", quality=80, progressive=True, optimize=True)
         print(f"{destino.name:28s} {im.width}x{im.height}  {destino.stat().st_size // 1024} KB")
