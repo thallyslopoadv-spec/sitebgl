@@ -40,9 +40,10 @@
   <!-- Fontes (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Google Analytics 4 (propriedade BGL Advogados, ID do fluxo 15415223181) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-92B1N6DHGM"></script>
@@ -154,30 +155,21 @@
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ====================== NAVEGAÇÃO ====================== -->
-  <header class="nav" id="topo">
-    <div class="nav__inner">
-      <a class="nav__brand" href="../#inicio" aria-label="BGL Advogados, início">
-        <img src="../assets/logo-mark.png" alt="BGL Advogados" width="63" height="40">
+  <header class="header" id="topo">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="BGL Advogados, início">
+        <img src="../assets/logo-mark.png" alt="BGL" width="58" height="37">
+        <span>Brito Galvão<br>&amp; Lopo Advogados</span>
       </a>
-
-      <nav class="nav__menu" id="menu-principal" aria-label="Navegação principal">
-        <ul class="nav__links">
-          <li><a href="../direito-civel/">Civil</a></li>
-          <li><a href="../direito-imobiliario/">Imobiliário</a></li>
-          <li><a href="../direito-empresarial/">Empresarial</a></li>
-          <li><a href="../trabalhista-empresarial/">Trabalhista</a></li>
-          <li><a href="../#equipe">Equipe</a></li>
-          <li><a href="../publicacoes/">Publicações</a></li>
-          <li><a href="../#contato">Contato</a></li>
-        </ul>
-        <div class="nav__cta">
-          <a class="btn btn--primary" href="https://wa.me/5562992509988" target="_blank" rel="noopener">Falar com um advogado</a>
-        </div>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="../#escritorio">O escritório</a>
+        <a href="../#atuacao">Atuação</a>
+        <a href="../#para-quem">Para quem atuamos</a>
+        <a href="../#socios">Sócios</a>
+        <a href="../publicacoes/">Publicações</a>
+        <a class="btn btn--ghost" href="../#contato">Agendar conversa</a>
       </nav>
-
-      <button class="nav__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
-        <span></span>
-      </button>
     </div>
   </header>
 
@@ -185,6 +177,7 @@
 
     <!-- ====================== HERO ====================== -->
     <section class="pillar-hero" id="inicio">
+      <figure class="pillar-hero__photo"><img src="../assets/bgl/espaco-quadros.jpg" alt="" width="1600" height="1067" fetchpriority="high"></figure>
       <img class="pillar-hero__watermark" src="../assets/logo-mark.png" alt="" aria-hidden="true">
       <div class="container">
         <nav class="crumbs" aria-label="Trilha de navegação">
@@ -381,27 +374,39 @@
 
   <!-- ====================== RODAPÉ ====================== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img src="../assets/logo-bgl.png" alt="BGL Advogados (Brito Galvão &amp; Lopo Advogados)" width="180" height="129">
-          <p>Advocacia em Goiânia: direito civil, direito imobiliário, trabalhista empresarial e direito empresarial.</p>
+    <img class="footer__mark" src="../assets/logo-mark.png" alt="" width="440" height="280" loading="lazy">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <img src="../assets/logo-bgl.png" alt="BGL Advogados, Brito Galvão &amp; Lopo Advogados" width="760" height="546" loading="lazy">
+          <p>Advocacia boutique em Goiânia, para empresas, empresários e pessoas com patrimônio relevante.</p>
         </div>
-        <nav aria-label="Rodapé">
-          <ul class="footer__nav" data-stagger>
-            <li><a href="../direito-civel/">Direito Civil</a></li>
-            <li><a href="../direito-imobiliario/">Direito Imobiliário</a></li>
-            <li><a href="../trabalhista-empresarial/">Trabalhista Empresarial</a></li>
+        <div>
+          <h4>Atuação</h4>
+          <ul>
             <li><a href="../direito-empresarial/">Direito Empresarial</a></li>
-            <li><a href="../#equipe">Equipe</a></li>
+            <li><a href="../trabalhista-empresarial/">Trabalhista Empresarial</a></li>
+            <li><a href="../direito-imobiliario/">Direito Imobiliário</a></li>
+            <li><a href="../direito-civel/">Direito Civil</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Escritório</h4>
+          <ul>
+            <li><a href="../#escritorio">O escritório</a></li>
+            <li><a href="../#socios">Sócios</a></li>
             <li><a href="../publicacoes/">Publicações</a></li>
             <li><a href="../#contato">Contato</a></li>
           </ul>
-        </nav>
+        </div>
+        <div>
+          <h4>Endereço</h4>
+          <p>Edifício Terra Office, Sala 1301-A<br>Avenida C4, Qd. 49, Lt. 1 a 14<br>Jardim América, Goiânia/GO<br>74265-040</p>
+        </div>
       </div>
-      <div class="footer__bottom">
-        <p class="copy">© <span data-year>2026</span> BGL Advogados - Escritório inscrito na OAB/GO n. 9.952. Todos os direitos reservados.</p>
-        <p class="footer__oab">Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
+      <div class="footer__legal">
+        <p>© <span data-year>2026</span> BGL Advogados · Brito Galvão &amp; Lopo Advogados · Sociedade inscrita na OAB/GO sob o n. 9.952.</p>
+        <p>Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
       </div>
     </div>
   </footer>

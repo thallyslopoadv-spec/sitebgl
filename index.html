@@ -41,9 +41,10 @@
   <!-- Fontes (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Google Analytics 4 (propriedade BGL Advogados, ID do fluxo 15415223181) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-92B1N6DHGM"></script>
@@ -219,311 +220,435 @@
   }
   </script>
 </head>
-
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ====================== NAVEGAÇÃO ====================== -->
-  <header class="nav" id="topo">
-    <div class="nav__inner">
-      <a class="nav__brand" href="#inicio" aria-label="BGL Advogados — início">
-        <img src="assets/logo-mark.png" alt="BGL Advogados" width="63" height="40">
+  <header class="header" id="topo">
+    <div class="wrap">
+      <a class="brand" href="#topo" aria-label="BGL Advogados, início">
+        <img src="assets/logo-mark.png" alt="BGL" width="58" height="37">
+        <span>Brito Galvão<br>&amp; Lopo Advogados</span>
       </a>
-
-      <nav class="nav__menu" id="menu-principal" aria-label="Navegação principal">
-        <ul class="nav__links">
-          <li><a href="direito-civel/">Civil</a></li>
-          <li><a href="direito-imobiliario/">Imobiliário</a></li>
-          <li><a href="direito-empresarial/">Empresarial</a></li>
-          <li><a href="trabalhista-empresarial/">Trabalhista</a></li>
-          <li><a href="#equipe">Equipe</a></li>
-          <li><a href="publicacoes/">Publicações</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-        <div class="nav__cta">
-          <a class="btn btn--primary" href="https://wa.me/5562992509988" target="_blank" rel="noopener">Falar com um advogado</a>
-        </div>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#escritorio">O escritório</a>
+        <a href="#atuacao">Atuação</a>
+        <a href="#para-quem">Para quem atuamos</a>
+        <a href="#socios">Sócios</a>
+        <a href="publicacoes/">Publicações</a>
+        <a class="btn btn--ghost" href="#contato">Agendar conversa</a>
       </nav>
-
-      <button class="nav__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
-        <span></span>
-      </button>
     </div>
   </header>
 
   <main id="conteudo">
-
-    <!-- ====================== HERO ====================== -->
-    <section class="hero hero--art" id="inicio">
-      <div class="hero-art" aria-hidden="true">
-        <span class="hero-art__ghost" data-parallax="0.05"></span>
-        <span class="hero-art__glow"></span>
-        <span class="hero-art__mark"></span>
+    <!-- ABERTURA -->
+    <section class="hero" id="inicio" data-hero>
+      <div class="hero__media" data-hero-media>
+        <picture>
+          <source media="(max-width: 900px)" srcset="assets/bgl/abertura-vertical.jpg">
+          <img src="assets/bgl/abertura.jpg" alt="Escultura de jaguar ao lado de livros de Direito, no escritório da BGL Advogados" width="2000" height="1800" fetchpriority="high">
+        </picture>
       </div>
-      <div class="container">
-        <div class="hero__inner">
-          <span class="eyebrow" data-enter="1">Brito Galvão &amp; Lopo Advogados · Goiânia/GO</span>
-          <h1 data-enter="2">Estrutura jurídica que protege <em>o que você construiu.</em></h1>
-          <p class="hero__support" data-enter="3">Atuação na defesa de interesses e na condução de conflitos.</p>
-          <div class="hero__actions" data-enter="4">
-            <a class="btn btn--primary" href="https://wa.me/5562992509988" target="_blank" rel="noopener">Agendar uma conversa</a>
-            <a class="link-arrow" href="#areas">Ver áreas de atuação <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="hero__shade"></div>
+      <div class="hero__lines"></div>
+      <img class="hero__mark" src="assets/logo-mark.png" alt="" width="440" height="280">
+
+      <div class="wrap">
+        <div class="hero__inner" data-hero-inner>
+          <p class="eyebrow" data-in>Advocacia boutique em Goiânia</p>
+          <h1 class="display" data-split>Advocacia para a empresa <br class="d-only">e para o patrimônio <br class="d-only"><em>de quem empreende.</em></h1>
+          <p class="lead" data-in style="--d:.85s">A BGL assessora empresas e empresários na estrutura do negócio, nas relações de trabalho e nos litígios, e conduz decisões patrimoniais que envolvem imóveis, contratos e execuções.</p>
+          <div class="hero__actions" data-in style="--d:1s">
+            <a class="btn btn--metal" href="#contato">Apresentar a sua demanda <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+            <a class="btn btn--ghost" href="#atuacao">Conhecer a atuação</a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ====================== FOTO DO ESCRITÓRIO E NÚMEROS ====================== -->
-    <section class="section band-cream office-intro" aria-label="Escritório da BGL Advogados">
-      <div class="container">
-        <figure class="office-photo reveal" data-anim="fade">
-          <img src="assets/office-hero.jpg" alt="Sala de reunião do escritório da BGL Advogados em Goiânia" width="1200" height="1800">
-          <figcaption class="office-photo__badge">Escritório · Goiânia/GO</figcaption>
-        </figure>
-        <dl class="stats office-stats" data-stagger>
-            <div class="stat"><dt class="stat__num" data-count="5" data-suffix="+">5+</dt><dd class="stat__label">anos de atuação</dd></div>
-            <div class="stat"><dt class="stat__num" data-count="4">4</dt><dd class="stat__label">áreas de atuação</dd></div>
-            <div class="stat"><dt class="stat__num" data-count="2">2</dt><dd class="stat__label">sócios fundadores</dd></div>
-          </dl>
-      </div>
-    </section>
-
-    <!-- ====================== ÁREAS DE ATUAÇÃO ====================== -->
-    <section class="section band-cream-bright" id="areas">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Áreas de atuação</span>
-          <h2>Soluções para problemas jurídicos concretos.</h2>
-          <p class="lead">Veja o que atendemos em cada área e acesse os detalhes sobre o seu caso.</p>
-        </div>
-        <div class="area-grid">
-          <article class="area-card reveal area-card--priority">
-            <div class="area-card__head">
-              <svg class="area-card__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-2.5 7a3 3 0 0 0 5 0L5 7Zm14 0-2.5 7a3 3 0 0 0 5 0L19 7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <h3>Direito Civil</h3>
-            </div>
-            <p>Conflitos judiciais e extrajudiciais, da defesa em uma execução à cobrança de valores e à indenização.</p>
-            <ul class="chips" aria-label="Principais serviços em Direito Civil"><li>Defesa em execução</li><li>Cobrança</li><li>Indenização</li><li>Descumprimento de contrato</li><li>Disputas patrimoniais</li></ul>
-            <a class="link-arrow" href="direito-civel/">Conhecer a área <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </article>
-          <article class="area-card reveal area-card--priority">
-            <div class="area-card__head">
-              <svg class="area-card__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v9h12v-9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              <h3>Direito Imobiliário</h3>
-            </div>
-            <p>Contratos de compra e venda e conflitos com construtoras e incorporadoras, antes ou depois da assinatura.</p>
-            <ul class="chips" aria-label="Principais serviços em Direito Imobiliário"><li>Compra e venda</li><li>Atraso na entrega</li><li>Distrato</li><li>Restituição de valores</li><li>Locação</li></ul>
-            <a class="link-arrow" href="direito-imobiliario/">Conhecer a área <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </article>
-          <article class="area-card reveal area-card--priority">
-            <div class="area-card__head">
-              <svg class="area-card__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              <h3>Trabalhista Empresarial</h3>
-            </div>
-            <p>Defesa de empresas em reclamações e prevenção de riscos, da rotina de RH às decisões sobre empregados.</p>
-            <ul class="chips" aria-label="Principais serviços em Trabalhista Empresarial"><li>Defesa em reclamações</li><li>Auditoria trabalhista</li><li>Consultoria preventiva</li><li>Demissões</li><li>Jornada</li></ul>
-            <a class="link-arrow" href="trabalhista-empresarial/">Conhecer a área <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </article>
-          <article class="area-card reveal">
-            <div class="area-card__head">
-              <svg class="area-card__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              <h3>Direito Empresarial</h3>
-            </div>
-            <p>Contratos e instrumentos que protegem informações, clientes e o diferencial da empresa, feitos para a realidade do negócio.</p>
-            <ul class="chips" aria-label="Principais serviços em Direito Empresarial"><li>Contratos</li><li>Parcerias</li><li>Representação comercial</li><li>Confidencialidade</li></ul>
-            <a class="link-arrow" href="direito-empresarial/">Conhecer a área <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </article>
-          <article class="area-card area-card--dark reveal">
-            <div class="area-card__head">
-              <h3>Conte o seu caso para a BGL.</h3>
-            </div>
-            <p>Conte brevemente o que aconteceu e vamos direcionar o seu atendimento.</p>
-            <a class="link-arrow" href="https://wa.me/5562992509988?text=Ol%C3%A1%21%20Gostaria%20de%20contar%20o%20meu%20caso%20para%20a%20BGL." target="_blank" rel="noopener">Falar pelo WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </article>
+      <div class="hero__foot" data-in style="--d:1.25s">
+        <div class="wrap">
+          <a class="hero__scroll" href="#escritorio"><i></i>Role para conhecer</a>
+          <p class="hero__caption"><b>Brito Galvão &amp; Lopo</b>Sociedade de advogados · OAB/GO 9.952</p>
         </div>
       </div>
     </section>
 
-    <!-- ====================== BANDA DE CITAÇÃO ====================== -->
-    <section class="quote-band" aria-label="Posicionamento da BGL">
-      <div class="quote-band__bg" aria-hidden="true">
-        <img src="assets/office-detail.jpg" alt="" width="900" height="1125" loading="lazy" data-parallax="0.18" data-parallax-scale="1.12">
-      </div>
-      <div class="quote-band__overlay" aria-hidden="true"></div>
-      <div class="container">
-        <blockquote class="reveal" data-anim="zoom">O direito é a base que sustenta o que você construiu.</blockquote>
-        <cite class="reveal" data-anim="fade" data-delay="1">BGL Advogados</cite>
-      </div>
-    </section>
-
-    <!-- ====================== EQUIPE ====================== -->
-    <section class="section band-cream" id="equipe">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Equipe</span>
-          <h2>Quem está ao seu lado.</h2>
-        </div>
-        <div class="partners">
-          <article class="partner reveal">
-            <div class="partner__photo">
-              <img src="assets/cecilia-galvao.jpg" alt="Retrato de Cecília Galvão, sócia-fundadora da BGL Advogados" width="880" height="1100" loading="lazy">
-            </div>
-            <div class="partner__body">
-              <h3 class="partner__name">Cecília Galvão</h3>
-              <p class="partner__role">Sócia-fundadora · OAB/GO 72.929</p>
-              <p class="partner__short">Atuação em Direito Empresarial e Trabalhista Empresarial, nos âmbitos consultivo e contencioso, com foco na estruturação jurídica das empresas, prevenção de passivos e defesa dos interesses empresariais. Na BGL, conduz a organização e o aprimoramento jurídico das empresas, aliando prevenção de conflitos à defesa de seus interesses.</p>
-              <a class="partner__perfil" href="advogados/cecilia-galvao/">Ver perfil</a>
-              <a class="member__ig" href="https://www.instagram.com/ceciliagalvaob" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg> @ceciliagalvaob</a>
-            </div>
-          </article>
-          <article class="partner reveal" data-delay="1">
-            <div class="partner__photo">
-              <img src="assets/thallys-lopo.jpg" alt="Retrato de Thallys Lopo, sócio-fundador da BGL Advogados" width="880" height="1100" loading="lazy">
-            </div>
-            <div class="partner__body">
-              <h3 class="partner__name">Thallys Lopo</h3>
-              <p class="partner__role">Sócio-fundador · OAB/GO 75.672</p>
-              <p class="partner__short">Atuação em Direito Civil e Imobiliário, nos âmbitos consultivo e contencioso, com foco na estruturação de relações jurídicas, na proteção patrimonial e na resolução de conflitos. Sua atuação abrange questões contratuais, obrigações, responsabilidade civil, negócios imobiliários e demandas patrimoniais. Na BGL, conduz cada demanda a partir de uma visão integrada dos aspectos jurídicos, patrimoniais e negociais.</p>
-              <a class="partner__perfil" href="advogados/thallys-lopo/">Ver perfil</a>
-              <a class="member__ig" href="https://www.instagram.com/thallyslopo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg> @thallyslopo</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================== PUBLICAÇÕES ====================== -->
-    <section class="section band-navy-deep" id="publicacoes">
-      <div class="container pub-cta">
-        <div class="section-head reveal">
-          <span class="eyebrow">Publicações</span>
-          <h2>Conteúdo jurídico para quem toma decisões.</h2>
-          <p class="lead">Conteúdos sobre questões imobiliárias, patrimoniais, empresariais, civis e trabalhistas, sob a perspectiva dos sócios da BGL.</p>
-        </div>
-        <a class="btn btn--primary reveal" href="publicacoes/">Ler artigos</a>
-      </div>
-    </section>
-
-    <!-- ====================== ESCRITÓRIO (GALERIA) ====================== -->
-    <section class="section band-cream-bright" id="escritorio">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Conheça nosso escritório</span>
-          <h2>Um ambiente pensado para receber quem precisa de respaldo jurídico.</h2>
-        </div>
-        <div class="gallery">
-          <figure class="gallery__item reveal" data-anim="zoom">
-            <a class="gallery__open" href="assets/gallery-reuniao.jpg" aria-label="Ampliar foto: Sala de reunião"><img src="assets/gallery-reuniao.jpg" alt="Sala de reunião do escritório da BGL Advogados" width="1100" height="1466" loading="lazy"></a>
-            <figcaption class="gallery__cap">Sala de reunião</figcaption>
-          </figure>
-          <figure class="gallery__item reveal" data-anim="zoom" data-delay="1">
-            <a class="gallery__open" href="assets/gallery-espera.jpg" aria-label="Ampliar foto: Espaço de espera"><img src="assets/gallery-espera.jpg" alt="Espaço de espera com poltrona no escritório da BGL Advogados" width="1100" height="1466" loading="lazy"></a>
-            <figcaption class="gallery__cap">Espaço de espera</figcaption>
-          </figure>
-          <figure class="gallery__item reveal" data-anim="zoom" data-delay="2">
-            <a class="gallery__open" href="assets/gallery-titulos.jpg" aria-label="Ampliar foto: Formação e títulos"><img src="assets/gallery-titulos.jpg" alt="Parede com diplomas e títulos acadêmicos dos sócios da BGL" width="1100" height="1466" loading="lazy"></a>
-            <figcaption class="gallery__cap">Formação e títulos</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================== AVALIAÇÕES GOOGLE ====================== -->
-    <section class="section band-cream reviews" id="avaliacoes" aria-label="Avaliações no Google">
-      <div class="container reviews__inner">
-        <div class="section-head reveal">
-          <span class="eyebrow">Referência externa</span>
-          <h2>Avaliações públicas no <em style="font-style:italic;color:var(--silver-dark)">Google</em></h2>
-          <p class="lead">A BGL Advogados mantém perfil verificado no Google Business Profile. As avaliações são administradas pela própria plataforma e podem ser consultadas diretamente no perfil do escritório.</p>
-        </div>
-        <div class="review-card reveal" data-anim="zoom">
-          <span class="review-card__badge" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18c-.44-1.32-.69-2.73-.69-4.18s.25-2.86.69-4.18v-5.7H4.34A21.98 21.98 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 9.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 3.18 29.93 1 24 1 15.4 1 7.96 5.93 4.34 13.12l7.35 5.7C13.42 13.62 18.27 9.75 24 9.75z"/></svg>
-          </span>
-          <div class="review-card__score">5,0 <span>/ 5,0</span></div>
-          <div class="review-card__stars" role="img" aria-label="5 de 5 estrelas">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.05 6.67.92-4.84 4.66 1.16 6.62L12 18.6l-5.94 3.15 1.16-6.62L2.38 9.47l6.67-.92L12 2.5z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.05 6.67.92-4.84 4.66 1.16 6.62L12 18.6l-5.94 3.15 1.16-6.62L2.38 9.47l6.67-.92L12 2.5z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.05 6.67.92-4.84 4.66 1.16 6.62L12 18.6l-5.94 3.15 1.16-6.62L2.38 9.47l6.67-.92L12 2.5z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.05 6.67.92-4.84 4.66 1.16 6.62L12 18.6l-5.94 3.15 1.16-6.62L2.38 9.47l6.67-.92L12 2.5z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 6.05 6.67.92-4.84 4.66 1.16 6.62L12 18.6l-5.94 3.15 1.16-6.62L2.38 9.47l6.67-.92L12 2.5z"/></svg>
+    <!-- O ESCRITÓRIO -->
+    <section class="pad light" id="escritorio">
+      <div class="wrap">
+        <div class="head">
+          <div data-reveal>
+            <p class="eyebrow">O escritório</p>
+            <h2 class="title">Uma advocacia seletiva, de condução técnica <em>e personalizada.</em></h2>
           </div>
-          <a class="btn btn--primary" href="https://share.google/m26Zf6uMnE35SLIaC" target="_blank" rel="noopener">
-            Consultar avaliações no Google
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <p class="lead" data-reveal style="--d:.12s">A BGL aceita um número limitado de casos para que cada um receba estudo próprio. O trabalho é feito sob medida para quem tem uma empresa, um patrimônio ou uma decisão relevante em jogo.</p>
         </div>
-        <p class="reviews__foot">BGL Advogados - Escritório inscrito na OAB/GO n. 9.952 · Goiânia/GO</p>
+
+        <div class="office">
+          <span class="office__corner" data-reveal></span>
+          <figure class="office__main" data-wipe><img src="assets/bgl/escritorio-sala.jpg" alt="Sala de reuniões da BGL Advogados, com a parede azul e o logotipo na tela" width="2000" height="1332" loading="lazy"></figure>
+          <div class="office__side">
+            <div class="office__seal" data-reveal style="--d:.2s"><span>Brito Galvão<br>&amp; Lopo Advogados</span><img src="assets/logo-mark.png" alt="" width="440" height="280" loading="lazy"></div>
+            <figure class="office__bonsai" data-wipe style="--d:.15s"><img src="assets/bgl/escritorio-bonsai.jpg" alt="Bonsai diante da parede azul do escritório" width="900" height="1053" loading="lazy"></figure>
+          </div>
+          <figure class="office__detail" data-wipe style="--d:.3s"><img src="assets/bgl/escritorio-quadro.jpg" alt="Quadro abstrato em tons de azul na parede do escritório" width="900" height="913" loading="lazy"></figure>
+          <p class="office__place" data-reveal style="--d:.35s"><b>Edifício Terra Office</b>Jardim América · Goiânia</p>
+        </div>
+
+        <ol class="principles" data-stagger>
+          <li data-reveal><span>01</span><h3>Condução artesanal</h3><p>Cada caso recebe estudo próprio. Não há peças em série nem trabalho em volume.</p></li>
+          <li data-reveal><span>02</span><h3>Rigor técnico</h3><p>Teses construídas sobre lei, prova e jurisprudência atual.</p></li>
+          <li data-reveal><span>03</span><h3>Acompanhamento transparente</h3><p>O cliente sabe em que ponto o caso está, o que foi feito e o que vem a seguir.</p></li>
+          <li data-reveal><span>04</span><h3>Visão de negócio</h3><p>A orientação considera o caixa, a operação e a reputação, e não apenas o processo.</p></li>
+          <li data-reveal><span>05</span><h3>Discrição</h3><p>Assuntos societários e patrimoniais são tratados com reserva.</p></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ====================== CONTATO ====================== -->
-    <section class="section band-cream-bright" id="contato">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Contato</span>
-          <h2>Comece por uma conversa.</h2>
+    <!-- ATUAÇÃO -->
+    <section class="pad dark practice" id="atuacao">
+      <a class="anchor" id="areas" aria-hidden="true" tabindex="-1"></a>
+      <div class="wrap">
+        <div class="head">
+          <div data-reveal>
+            <p class="eyebrow">Atuação</p>
+            <h2 class="title">Duas frentes, uma mesma leitura do negócio <em>e do patrimônio.</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.12s">A empresa e o patrimônio de quem a construiu raramente se separam. Por isso a BGL se organiza em duas frentes, cada uma coordenada por um dos sócios.</p>
         </div>
-        <div class="contact__grid">
-          <div class="reveal" data-anim="left">
-            <p class="contact__lead">Se você precisa de respaldo jurídico real, para a sua empresa ou para uma questão pessoal, fale com a BGL. O primeiro contato é uma conversa — sem compromisso, sem enrolação.</p>
-            <ul class="contact__list" data-stagger>
-              <li>
-                <svg class="contact__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m4 6 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                <span><span class="label">E-mail</span><a href="mailto:contato@bgladvogados.com.br">contato@bgladvogados.com.br</a></span>
+
+        <div class="areas" data-areas data-reveal>
+          <span class="areas__corner areas__corner--a"></span>
+          <span class="areas__corner areas__corner--b"></span>
+
+          <div class="areas__group">
+            <p class="areas__front"><b>I. Empresas</b><small>Coordenação de Cecília Galvão</small></p>
+            <ul>
+              <li class="area is-active" data-area>
+                <button class="area__btn" aria-expanded="true" aria-controls="area-1"><span class="area__n">01</span><span class="area__name">Direito Empresarial</span><svg class="area__arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 17 17 5M8 5h9v9"/></svg></button>
+                <div class="area__detail" id="area-1"><div class="area__inner">
+                  <figure class="area__figure"><img src="assets/bgl/area-empresarial.jpg" style="object-position:62% 60%" alt="" width="1100" height="1072" loading="lazy"></figure>
+                  <div class="area__body">
+                    <p class="area__tag">I. Empresas</p>
+                    <h3>Direito Empresarial</h3>
+                    <p>Estrutura societária, contratos e proteção do negócio contra o risco que nasce dentro e fora da empresa.</p>
+                    <ul class="area__topics"><li>Acordo de sócios</li><li>Contratos comerciais</li><li>Parcerias e fornecimento</li><li>Defesa em execuções</li></ul>
+                    <a class="link" href="direito-empresarial/">Ver a área <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+                  </div>
+                </div></div>
               </li>
-              <li>
-                <svg class="contact__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17.5 14.4c-1 0-2-.2-2.9-.5a.9.9 0 0 0-.9.2l-1.3 1.3a13 13 0 0 1-5.5-5.5l1.3-1.3a.9.9 0 0 0 .2-.9c-.3-.9-.5-1.9-.5-2.9a.9.9 0 0 0-.9-.9H4.3a.9.9 0 0 0-.9.9A14 14 0 0 0 17.5 19a.9.9 0 0 0 .9-.9v-2.7a.9.9 0 0 0-.9-.9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                <span><span class="label">WhatsApp / Telefone</span><a href="https://wa.me/5562992509988" target="_blank" rel="noopener">(62) 99250-9988</a></span>
-              </li>
-              <li>
-                <svg class="contact__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-                <span><span class="label">Instagram</span><a href="https://www.instagram.com/bgladvogados_/" target="_blank" rel="noopener">@bgladvogados_</a></span>
-              </li>
-              <li>
-                <svg class="contact__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
-                <span><span class="label">Endereço</span><a href="https://www.google.com/maps/search/?api=1&query=-16.695603,-49.291391" target="_blank" rel="noopener">Edifício Terra Office — Avenida C4, Qd. 49, Lote 1 a 14, Sala 1301-A — Jardim América, Goiânia/GO, 74265-040</a></span>
+              <li class="area" data-area>
+                <button class="area__btn" aria-expanded="false" aria-controls="area-2"><span class="area__n">02</span><span class="area__name">Trabalhista Empresarial</span><svg class="area__arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 17 17 5M8 5h9v9"/></svg></button>
+                <div class="area__detail" id="area-2"><div class="area__inner">
+                  <figure class="area__figure"><img src="assets/bgl/area-trabalhista.jpg" style="object-position:50% 62%" alt="" width="1100" height="908" loading="lazy"></figure>
+                  <div class="area__body">
+                    <p class="area__tag">I. Empresas</p>
+                    <h3>Trabalhista Empresarial</h3>
+                    <p>Atuação exclusiva pelo empregador: prevenção de passivo, auditoria das rotinas de pessoal e defesa em reclamações.</p>
+                    <ul class="area__topics"><li>Auditoria trabalhista</li><li>Defesa em reclamações</li><li>Jornada e escalas</li><li>Rotinas de RH</li></ul>
+                    <a class="link" href="trabalhista-empresarial/">Ver a área <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+                  </div>
+                </div></div>
               </li>
             </ul>
-            <a class="btn btn--primary" href="https://wa.me/5562992509988" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
           </div>
-          <div class="contact__map reveal" data-anim="right" data-delay="1">
-            <iframe
-              title="Localização da BGL Advogados em Goiânia"
-              src="https://www.google.com/maps?q=-16.695603,-49.291391&hl=pt-BR&z=16&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <div class="areas__group">
+            <p class="areas__front"><b>II. Patrimônio</b><small>Coordenação de Thallys Lopo</small></p>
+            <ul>
+              <li class="area" data-area>
+                <button class="area__btn" aria-expanded="false" aria-controls="area-3"><span class="area__n">03</span><span class="area__name">Direito Imobiliário</span><svg class="area__arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 17 17 5M8 5h9v9"/></svg></button>
+                <div class="area__detail" id="area-3"><div class="area__inner">
+                  <figure class="area__figure"><img src="assets/bgl/area-imobiliario.jpg" style="object-position:50% 68%" alt="" width="1100" height="1320" loading="lazy"></figure>
+                  <div class="area__body">
+                    <p class="area__tag">II. Patrimônio</p>
+                    <h3>Direito Imobiliário</h3>
+                    <p>Compra, venda e conflitos de imóveis de valor relevante, da análise do contrato ao litígio com a construtora.</p>
+                    <ul class="area__topics"><li>Análise de contrato</li><li>Atraso de obra</li><li>Distrato</li><li>Restituição de valores</li></ul>
+                    <a class="link" href="direito-imobiliario/">Ver a área <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+                  </div>
+                </div></div>
+              </li>
+              <li class="area" data-area>
+                <button class="area__btn" aria-expanded="false" aria-controls="area-4"><span class="area__n">04</span><span class="area__name">Direito Civil</span><svg class="area__arrow" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 17 17 5M8 5h9v9"/></svg></button>
+                <div class="area__detail" id="area-4"><div class="area__inner">
+                  <figure class="area__figure"><img src="assets/bgl/area-civil.jpg" style="object-position:50% 38%" alt="" width="1100" height="1320" loading="lazy"></figure>
+                  <div class="area__body">
+                    <p class="area__tag">II. Patrimônio</p>
+                    <h3>Direito Civil</h3>
+                    <p>Defesa do patrimônio em execuções e cobranças, e solução de conflitos contratuais, na negociação e em juízo.</p>
+                    <ul class="area__topics"><li>Defesa em execução</li><li>Desbloqueio de valores</li><li>Cobrança</li><li>Indenizações</li></ul>
+                    <a class="link" href="direito-civel/">Ver a área <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+                  </div>
+                </div></div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
+    <!-- PARA QUEM ATUAMOS -->
+    <section class="pad light" id="para-quem">
+      <div class="wrap">
+        <div class="head">
+          <div data-reveal>
+            <p class="eyebrow">Para quem atuamos</p>
+            <h2 class="title">Para quem tem uma empresa, um patrimônio <em>ou uma decisão relevante.</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.12s">A BGL atende empresas e pessoas físicas. O que os casos têm em comum é o peso do que está em jogo e a necessidade de uma condução cuidadosa.</p>
+        </div>
 
+        <div class="who">
+          <div class="who__blocks">
+            <article class="who__block who__block--main" data-reveal>
+              <div class="who__top">
+                <span class="who__n">I</span>
+                <div><h3>Empresas e empresários</h3><p>Assessoria pontual ou contínua, do contrato à defesa judicial.</p></div>
+              </div>
+              <ul class="who__list">
+                <li><span>01</span>Empresas com equipe própria e rotina de pessoal</li>
+                <li><span>02</span>Sócios e administradores</li>
+                <li><span>03</span>Empresas com relações comerciais recorrentes</li>
+                <li><span>04</span>Empresas e empresários em processos de execução</li>
+              </ul>
+            </article>
+            <article class="who__block" data-reveal style="--d:.12s">
+              <div class="who__top">
+                <span class="who__n">II</span>
+                <div><h3>Pessoas e famílias</h3><p>Em decisões e conflitos patrimoniais relevantes.</p></div>
+              </div>
+              <ul class="who__list">
+                <li><span>01</span>Compradores de imóveis de maior valor</li>
+                <li><span>02</span>Compradores em conflito com construtoras</li>
+                <li><span>03</span>Proprietários e investidores imobiliários</li>
+                <li><span>04</span>Pessoas com bens penhorados ou valores bloqueados</li>
+              </ul>
+            </article>
+          </div>
+          <div class="who__media">
+            <span class="who__corner who__corner--a"></span>
+            <span class="who__corner who__corner--b"></span>
+            <figure class="who__figure" data-wipe><img src="assets/bgl/para-quem.jpg" alt="Cafeteira e cápsulas na copa do escritório" width="1300" height="1677" loading="lazy"></figure>
+          </div>
+        </div>
+        <p class="who__note" data-reveal>Não encontrou o seu perfil? <a href="#contato">Apresente o contexto</a> e o escritório indica se é o adequado para o caso.</p>
+      </div>
+    </section>
+
+    <!-- CITAÇÃO -->
+    <section class="quote" aria-label="Princípio do escritório">
+      <div class="quote__bg" data-parallax><img src="assets/bgl/citacao.jpg" alt="" width="2000" height="1560" loading="lazy"></div>
+      <div class="quote__shade"></div>
+      <img class="quote__mark" src="assets/logo-mark.png" alt="" width="440" height="280" loading="lazy">
+      <div class="wrap">
+        <blockquote data-reveal>
+          <p>O que levou anos para ser construído <em>merece ser defendido com rigor.</em></p>
+          <cite>BGL Advogados</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- SÓCIOS -->
+    <section class="pad light" id="socios">
+      <a class="anchor" id="equipe" aria-hidden="true" tabindex="-1"></a>
+      <div class="wrap">
+        <div class="head">
+          <div data-reveal>
+            <p class="eyebrow">Sócios</p>
+            <h2 class="title">Dois sócios, <em>duas frentes.</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.12s">Cada frente do escritório é coordenada por um dos sócios, responsável pela estratégia dos casos que ela reúne.</p>
+        </div>
+
+        <div class="partners">
+          <article class="partner" data-reveal>
+            <figure class="partner__photo" data-wipe><img src="assets/bgl/cecilia-galvao.jpg" alt="Cecília Galvão, sócia-fundadora da BGL Advogados" width="900" height="1153" loading="lazy"></figure>
+            <div class="partner__head">
+              <p class="partner__front">I. Empresas</p>
+              <h3>Cecília Galvão</h3>
+              <p class="partner__role">Sócia-fundadora · OAB/GO 72.929</p>
+            </div>
+            <div class="partner__body">
+              <p>Coordena a frente dedicada às empresas, no consultivo e no contencioso. Formou sua base profissional nos gabinetes da 5ª Vara Cível de Goiânia e da Vara Cível de Orizona, do Tribunal de Justiça de Goiás.</p>
+              <ul class="partner__cred">
+                <li>Direito Empresarial e Trabalhista Empresarial</li>
+                <li>Direito pela PUC Goiás · Pesquisadora do CNPq</li>
+                <li>Honra ao Mérito acadêmico</li>
+              </ul>
+              <a class="link" href="advogados/cecilia-galvao/">Perfil completo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+            </div>
+          </article>
+          <article class="partner" data-reveal style="--d:.12s">
+            <figure class="partner__photo" data-wipe style="--d:.12s"><img src="assets/bgl/thallys-lopo.jpg" alt="Thallys Lopo, sócio-fundador da BGL Advogados" width="900" height="1153" loading="lazy"></figure>
+            <div class="partner__head">
+              <p class="partner__front">II. Patrimônio</p>
+              <h3>Thallys Lopo</h3>
+              <p class="partner__role">Sócio-fundador · OAB/GO 75.672</p>
+            </div>
+            <div class="partner__body">
+              <p>Coordena a frente patrimonial, em contratos, negócios imobiliários e execuções. Formou sua base profissional no gabinete do 3º Juizado Especial Cível de Goiânia, do Tribunal de Justiça de Goiás.</p>
+              <ul class="partner__cred">
+                <li>Direito Imobiliário e Direito Civil</li>
+                <li>Direito pela PUC Goiás</li>
+                <li>Assessor jurídico da CELGPAR</li>
+              </ul>
+              <a class="link" href="advogados/thallys-lopo/">Perfil completo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICAÇÕES -->
+    <section class="pad dark" id="publicacoes">
+      <div class="wrap">
+        <div class="head head--link">
+          <div data-reveal>
+            <p class="eyebrow">Publicações</p>
+            <h2 class="title">Conteúdo para <em>quem decide.</em></h2>
+          </div>
+          <a class="link" href="publicacoes/" data-reveal style="--d:.12s">Todas as publicações <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></a>
+        </div>
+
+        <div class="pubs__grid" data-stagger>
+          <a class="pub" href="publicacoes/o-que-conferir-antes-de-assinar-contrato-com-novo-parceiro-comercial.html" data-reveal>
+            <figure class="pub__cover" data-wipe><span class="pub__n">01</span><img src="assets/cover-o-que-conferir-antes-de-assinar-contrato-com-novo-parceiro-comercial.jpg" alt="" width="1200" height="675" loading="lazy"></figure>
+            <p class="pub__tag">Direito Empresarial</p>
+            <h3>Novo parceiro comercial: o que conferir antes de assinar o contrato?</h3>
+            <p class="pub__meta"><span>Cecília Galvão · 03/12/2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></p>
+          </a>
+          <a class="pub" href="publicacoes/notificacao-justica-do-trabalho-empresa.html" data-reveal>
+            <figure class="pub__cover" data-wipe><span class="pub__n">02</span><img src="assets/cover-notificacao-justica-do-trabalho-empresa.jpg" alt="" width="1200" height="675" loading="lazy"></figure>
+            <p class="pub__tag">Trabalhista Empresarial</p>
+            <h3>Chegou notificação da Justiça do Trabalho: o que a empresa faz nos primeiros dias</h3>
+            <p class="pub__meta"><span>Cecília Galvão · 19/11/2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></p>
+          </a>
+          <a class="pub" href="publicacoes/bens-penhorados-na-execucao.html" data-reveal>
+            <figure class="pub__cover" data-wipe><span class="pub__n">03</span><img src="assets/cover-bens-penhorados-na-execucao.jpg" alt="" width="1200" height="675" loading="lazy"></figure>
+            <p class="pub__tag">Direito Civil</p>
+            <h3>Bens penhorados na execução: o que ainda pode ser discutido</h3>
+            <p class="pub__meta"><span>Thallys Lopo · 11/11/2026</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- O ESPAÇO -->
+    <section class="pad light" id="espaco">
+      <div class="wrap">
+        <div class="head">
+          <div data-reveal>
+            <p class="eyebrow">O espaço</p>
+            <h2 class="title">Um ambiente reservado para <em>conversas reservadas.</em></h2>
+          </div>
+          <p class="lead" data-reveal style="--d:.12s">O escritório ocupa a sala 1301-A do Edifício Terra Office, no Jardim América, em Goiânia.</p>
+        </div>
+
+        <div class="space">
+          <figure class="space__a" data-wipe><img src="assets/bgl/espaco-quadros.jpg" alt="Quadros abstratos em azul na parede do escritório" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="space__b" data-wipe style="--d:.12s"><img src="assets/bgl/espaco-cartao.jpg" alt="Cartões de visita da BGL Advogados" width="1000" height="1200" loading="lazy"></figure>
+          <figure class="space__c" data-wipe><img src="assets/bgl/espaco-tacas.jpg" alt="Taças de vidro junto ao painel de madeira" width="1000" height="1200" loading="lazy"></figure>
+          <figure class="space__d" data-wipe style="--d:.1s"><img src="assets/bgl/espaco-poltrona.jpg" alt="Poltrona e luminária na área de espera" width="1000" height="1200" loading="lazy"></figure>
+          <figure class="space__e" data-wipe style="--d:.2s"><img src="assets/bgl/espaco-diplomas.jpg" alt="Diplomas e títulos dos sócios na parede" width="1000" height="1200" loading="lazy"></figure>
+        </div>
+
+        <div class="space__foot" data-reveal>
+          <div><b>Edifício Terra Office</b>Sala 1301-A</div>
+          <div><b>Jardim América</b>Avenida C4, Qd. 49, Lt. 1 a 14</div>
+          <div><b>Goiânia, Goiás</b>CEP 74265-040</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="pad dark contact" id="contato">
+      <div class="contact__bg" data-parallax><img src="assets/bgl/contato.jpg" alt="" width="1400" height="1512" loading="lazy"></div>
+      <div class="contact__shade"></div>
+      <div class="wrap contact__grid">
+        <div data-reveal>
+          <p class="eyebrow">Contato</p>
+          <h2 class="title">Comece por uma <em>conversa.</em></h2>
+          <p class="lead">Apresente o contexto em poucas linhas. O escritório avalia a demanda e retorna indicando o caminho possível e se a BGL é a escolha adequada para o caso.</p>
+          <ul class="contact__info">
+            <li><span>WhatsApp</span><a href="https://wa.me/5562992509988">(62) 99250-9988</a></li>
+            <li><span>E-mail</span><a href="mailto:contato@bgladvogados.com.br">contato@bgladvogados.com.br</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/bgladvogados_/">@bgladvogados_</a></li>
+            <li><span>Endereço</span><span style="all:unset">Edifício Terra Office, Sala 1301-A, Avenida C4, Jardim América, Goiânia/GO</span></li>
+          </ul>
+        </div>
+
+        <form class="form" id="triagem" novalidate data-reveal style="--d:.14s">
+          <h3>Apresente a sua demanda</h3>
+          <p>A mensagem segue pelo WhatsApp do escritório, já organizada.</p>
+          <fieldset>
+            <legend>Quem procura a BGL</legend>
+            <div class="choices">
+              <label><input type="radio" name="perfil" value="Empresa ou empresário" checked><span>Empresa ou empresário</span></label>
+              <label><input type="radio" name="perfil" value="Pessoa física"><span>Pessoa física</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="assunto">
+              <option>Reclamação ou auditoria trabalhista</option>
+              <option>Contratos e relações comerciais</option>
+              <option>Compra de imóvel ou conflito com construtora</option>
+              <option>Execução, bloqueio ou penhora</option>
+              <option>Cobrança ou indenização</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="contexto">Contexto, em poucas linhas</label>
+            <textarea id="contexto" name="contexto" placeholder="O que aconteceu, o que está em jogo e se há prazo correndo."></textarea>
+          </div>
+          <button class="btn btn--metal" type="submit">Enviar pelo WhatsApp <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9.5 3.5 14 8l-4.5 4.5"/></svg></button>
+          <p class="form__note">Nada é armazenado no site.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <!-- ====================== RODAPÉ ====================== -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img src="assets/logo-bgl.png" alt="BGL Advogados — Brito Galvão & Lopo Advogados" width="180" height="129">
-          <p>Advocacia em Goiânia: direito civil, direito imobiliário, trabalhista empresarial e direito empresarial.</p>
+    <img class="footer__mark" src="assets/logo-mark.png" alt="" width="440" height="280" loading="lazy">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <img src="assets/logo-bgl.png" alt="BGL Advogados, Brito Galvão &amp; Lopo Advogados" width="760" height="546" loading="lazy">
+          <p>Advocacia boutique em Goiânia, para empresas, empresários e pessoas com patrimônio relevante.</p>
         </div>
-        <nav aria-label="Rodapé">
-          <ul class="footer__nav" data-stagger>
-            <li><a href="direito-civel/">Direito Civil</a></li>
-            <li><a href="direito-imobiliario/">Direito Imobiliário</a></li>
-            <li><a href="trabalhista-empresarial/">Trabalhista Empresarial</a></li>
+        <div>
+          <h4>Atuação</h4>
+          <ul>
             <li><a href="direito-empresarial/">Direito Empresarial</a></li>
-            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="trabalhista-empresarial/">Trabalhista Empresarial</a></li>
+            <li><a href="direito-imobiliario/">Direito Imobiliário</a></li>
+            <li><a href="direito-civel/">Direito Civil</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Escritório</h4>
+          <ul>
+            <li><a href="#escritorio">O escritório</a></li>
+            <li><a href="#socios">Sócios</a></li>
             <li><a href="publicacoes/">Publicações</a></li>
             <li><a href="#contato">Contato</a></li>
           </ul>
-        </nav>
+        </div>
+        <div>
+          <h4>Endereço</h4>
+          <p>Edifício Terra Office, Sala 1301-A<br>Avenida C4, Qd. 49, Lt. 1 a 14<br>Jardim América, Goiânia/GO<br>74265-040</p>
+        </div>
       </div>
-      <div class="footer__bottom">
-        <p class="copy">© <span data-year>2026</span> BGL Advogados - Escritório inscrito na OAB/GO n. 9.952. Todos os direitos reservados.</p>
-        <p class="footer__oab">Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
+      <div class="footer__legal">
+        <p>© <span data-year>2026</span> BGL Advogados · Brito Galvão &amp; Lopo Advogados · Sociedade inscrita na OAB/GO sob o n. 9.952.</p>
+        <p>Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
       </div>
     </div>
   </footer>
@@ -533,6 +658,7 @@
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1c2 1.1 4.2 1.6 6.3 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3Zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4 1.2 1.3-3.9-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.6 10 10.2 5.4 16 5.4S26.4 10 26.4 15.7 21.8 26 16 26Zm5.9-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>
   </a>
 
+  <!-- GA4: evento whatsapp_click (lógica única em js/wa-tracking.js) -->
   <script src="js/wa-tracking.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>

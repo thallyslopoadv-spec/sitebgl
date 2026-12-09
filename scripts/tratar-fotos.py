@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tratamento das fotos do escritório para o site da BGL.
 
-Uso:  python3 prototipo/tratar_fotos.py /caminho/para/as/fotos/originais
+Uso:  python3 scripts/tratar-fotos.py /caminho/para/as/fotos/originais
 
 As fotos originais (BGL-1.jpg a BGL-58.jpg) não ficam no repositório, por
 causa do tamanho. O script recorta, reduz e aplica o mesmo tratamento a
