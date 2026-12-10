@@ -31,9 +31,10 @@ FOTO_ABERTURA = {
     "direito-imobiliario/index.html": ("area-imobiliario.jpg", 1100, 1320),
     "direito-civel/index.html": ("espaco-cartao.jpg", 1000, 1200),
     "publicacoes/index.html": ("espaco-quadros.jpg", 1600, 1067),
-    "advogados/cecilia-galvao/index.html": ("escritorio-bonsai.jpg", 900, 1053),
-    "advogados/thallys-lopo/index.html": ("citacao.jpg", 2000, 1560),
 }
+
+# Perfis dos sócios: a abertura mostra o retrato, e não uma foto do escritório.
+PERFIS = {"advogados/cecilia-galvao/index.html", "advogados/thallys-lopo/index.html"}
 
 CABECALHO = """<header class="header" id="topo">
     <div class="wrap">
@@ -137,6 +138,35 @@ def enxugar_abertura(html: str) -> str:
         faixa.append("        </div>")
     faixa += ["      </div>", "    </section>"]
     return html[:m.start()] + secao + "\n".join(faixa) + html[m.end():]
+
+
+RE_FOTO_PERFIL = re.compile(r'\n[ \t]*<div class="profile__photo">\s*(<img[^>]*>)\s*</div>')
+RE_LATERAL_PERFIL = re.compile(r'(\n[ \t]*)(<h2 class="profile__subtitle">[\s\S]*?<p class="profile__links">[\s\S]*?</p>)')
+RE_FIM_ABERTURA = re.compile(r'(\n[ \t]*</div>)(\s*</div>\s*</section>)')
+
+
+def abertura_perfil(html: str, p: str) -> str:
+    """Leva o retrato para a abertura e agrupa áreas e redes ao lado da trajetória."""
+    if "pillar-hero__portrait" in html:
+        return html
+    sec, foto = RE_SECAO_ABERTURA.search(html), RE_FOTO_PERFIL.search(html)
+    if not sec or not foto:
+        return html
+    retrato = '\n        <figure class="pillar-hero__portrait">%s</figure>' % foto.group(1)
+    botao = ('\n          <div class="hero__actions"><a class="btn btn--primary" href="%s#contato">'
+             'Agendar conversa</a></div>' % p)
+    secao = re.sub(r'\s*<figure class="pillar-hero__photo">[\s\S]*?</figure>', "", sec.group(0))
+    secao = secao.replace('<section class="pillar-hero"', '<section class="pillar-hero pillar-hero--perfil"', 1)
+    secao = RE_FIM_ABERTURA.sub(lambda m: botao + m.group(1) + retrato + m.group(2), secao, count=1)
+    html = html[:sec.start()] + secao + html[sec.end():]
+    html = html.replace(foto.group(0), "", 1)
+    html = html.replace('<div class="profile">', '<div class="profile profile--texto">', 1)
+    html = RE_LATERAL_PERFIL.sub(
+        lambda m: m.group(1) + '<aside class="profile__aside">' + m.group(1) + m.group(2) + m.group(1) + "</aside>",
+        html, count=1)
+    return html
+
+
 RE_RETRATO = re.compile(r'(<img[^>]*\bsrc="(?:\.\./)*)assets/(cecilia-galvao|thallys-lopo)\.jpg"')
 
 
@@ -189,6 +219,10 @@ def aplicar(caminho: Path) -> str | None:
     # Abertura enxuta nas páginas de área
     if rel in AREAS:
         html = enxugar_abertura(html)
+
+    # Perfil de sócio: retrato na abertura
+    if rel in PERFIS:
+        html = abertura_perfil(html, p)
 
     # Foto da abertura
     if rel in FOTO_ABERTURA:
