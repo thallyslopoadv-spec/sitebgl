@@ -761,14 +761,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .member__ig svg { width: 15px; height: 15px; }
 
 /* Perfil: retrato do sócio na abertura; trajetória em texto, com as áreas ao lado */
-.pillar-hero--perfil { align-items: center; min-height: 0; padding: calc(var(--header-h) + 44px) 0 clamp(64px, 7vw, 100px); }
-.pillar-hero--perfil > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); column-gap: clamp(40px, 7vw, 120px); align-items: center; }
-.pillar-hero--perfil .crumbs { grid-column: 1 / -1; margin-bottom: clamp(30px, 4vw, 52px); }
-.pillar-hero--perfil .pillar-hero__inner { max-width: 38rem; }
-.pillar-hero--perfil h1 { font-size: clamp(42px, 4.5vw, 64px); line-height: 1.04; margin: 22px 0 26px; }
-.pillar-hero--perfil .pillar-hero__lead { max-width: 30rem; padding-left: 22px; border-left: 1px solid var(--silver); font-family: var(--serif); font-style: italic; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; text-align: left; -webkit-hyphens: manual; hyphens: manual; }
-.pillar-hero--perfil .hero__actions { margin-top: 38px; }
-.pillar-hero__portrait { position: relative; margin: 0 14px 14px 0; }
+.pillar-hero--perfil { align-items: center; min-height: 0; padding: calc(var(--header-h) + clamp(18px, 4.4svh, 44px)) 0 clamp(44px, 8svh, 96px); }
+.pillar-hero--perfil > .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: clamp(40px, 7vw, 120px); }
+.pillar-hero--perfil .crumbs { grid-column: 1; grid-row: 1; margin-bottom: clamp(18px, 4svh, 40px); }
+.pillar-hero--perfil .pillar-hero__inner { grid-column: 1; grid-row: 2; align-self: center; max-width: 38rem; }
+.pillar-hero--perfil h1 { font-size: clamp(38px, min(4.5vw, 9.6svh), 64px); line-height: 1.04; margin: clamp(14px, 3svh, 22px) 0 clamp(16px, 3.6svh, 26px); }
+.pillar-hero--perfil .pillar-hero__lead { max-width: 30rem; padding-left: 22px; border-left: 1px solid var(--silver); font-family: var(--serif); font-style: italic; font-size: clamp(18px, min(1.7vw, 3.8svh), 23px); line-height: 1.45; text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+.pillar-hero--perfil .hero__actions { margin-top: clamp(20px, 5svh, 38px); }
+.pillar-hero__portrait { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: start; width: clamp(236px, calc((100svh - var(--header-h) - 122px) * .8), 400px); margin: 12px 14px 14px 0; }
 .pillar-hero__portrait::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; z-index: -1; background: var(--navy-800); border: 1px solid var(--line-dark); }
 .pillar-hero__portrait::after { content: ""; position: absolute; left: -12px; top: -12px; width: 46px; height: 46px; border-top: 1px solid var(--silver); border-left: 1px solid var(--silver); pointer-events: none; }
 .pillar-hero__portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 14%; }
@@ -885,9 +885,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .pub-feature__media { min-height: 0; aspect-ratio: 16 / 10; }
   .profile { grid-template-columns: minmax(0, 1fr); }
   .pillar-hero--perfil { padding-top: calc(var(--header-h) + 26px); }
-  .pillar-hero--perfil > .container { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .pillar-hero--perfil > .container { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; margin-top: 0; }
   .pillar-hero--perfil .crumbs { margin-bottom: 26px; }
-  .pillar-hero__portrait { grid-row: 2; width: min(100% - 14px, 330px); margin-bottom: 44px; }
+  .pillar-hero__portrait { grid-column: 1; grid-row: 2; width: min(100% - 14px, 330px); margin: 12px 14px 44px 0; }
+  .pillar-hero--perfil .pillar-hero__inner { grid-row: 3; }
   .pillar-hero--perfil h1 { font-size: clamp(38px, 11vw, 48px); }
   .profile--texto .profile__body { grid-template-columns: minmax(0, 1fr); }
   .profile--texto .profile__aside { grid-column: 1; grid-row: auto; margin-top: 36px; padding: 28px 24px 30px; }
@@ -901,4 +902,48 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal, .js .pillar-hero__photo img { opacity: 1; transform: none; }
+}
+
+/* ---------- Janelas baixas de computador ----------
+   Notebook com o zoom do sistema em 125% ou 150% deixa de 540 a 760 px de altura
+   útil. As aberturas e a seção Atuação se medem pela altura, para caber na tela. */
+@media (min-width: 901px) and (max-height: 840px) {
+  .hero { min-height: max(520px, 100svh); padding: calc(var(--header-h) + clamp(10px, 3svh, 40px)) 0 clamp(60px, 12svh, 120px); }
+  .hero .display { font-size: clamp(32px, min(3.75vw, 7.4svh), 54px); margin: clamp(16px, 3.4svh, 30px) 0 clamp(16px, 3.2svh, 28px); }
+  .hero .lead { font-size: clamp(15.5px, min(1.25vw, 2.9svh), 18px); line-height: 1.62; }
+  .hero__actions { margin-top: clamp(22px, 5svh, 42px); }
+  .hero__foot { bottom: clamp(14px, 3.4svh, 36px); }
+  .hero__scroll i { height: clamp(26px, 5svh, 46px); }
+
+  .pillar-hero { min-height: min(760px, 100svh); padding: calc(var(--header-h) + clamp(18px, 4.4svh, 56px)) 0 clamp(32px, 6.4svh, 96px); }
+  .pillar-hero--perfil { min-height: 0; padding-bottom: clamp(44px, 8svh, 96px); }
+  .crumbs { margin-bottom: clamp(18px, 5svh, 84px); }
+  .pillar-hero h1 { font-size: clamp(30px, min(3.5vw, 7.4svh), 50px); margin: clamp(14px, 3svh, 26px) 0 clamp(14px, 3svh, 26px); }
+  .pillar-hero--area h1 { font-size: clamp(34px, min(4.2vw, 8.6svh), 60px); margin: 0 0 clamp(16px, 3.4svh, 28px); }
+  .pillar-hero--area h1 em { margin-top: clamp(10px, 2.2svh, 20px); font-size: clamp(17px, min(1.75vw, 3.6svh), 24px); }
+  .pillar-hero .hero__actions { margin-top: clamp(20px, 4.6svh, 42px); }
+  .hero-fronts { margin-top: clamp(20px, 4.4svh, 40px); }
+  .hero-front { padding: clamp(12px, 2.4svh, 20px) 0 clamp(13px, 2.6svh, 22px); }
+  .article-hero { padding-top: calc(var(--header-h) + clamp(24px, 6svh, 72px)); }
+
+  #atuacao { scroll-margin-top: 60px; }
+  .practice.pad { padding: clamp(18px, calc(11svh - 40px), 60px) 0 clamp(16px, calc(11svh - 42px), 66px); }
+  .practice .head { margin-bottom: clamp(16px, 4svh, 36px); }
+  .practice .head .title { margin-top: 12px; font-size: clamp(26px, min(2.8vw, 5.4svh), 40px); }
+  .practice .head .lead { font-size: clamp(14.5px, min(1.25vw, 2.7svh), 18px); line-height: 1.6; }
+  .areas { min-height: 0; }
+  .areas__group + .areas__group { margin-top: clamp(8px, calc(6svh - 24px), 26px); }
+  .areas__front { padding-bottom: clamp(7px, 1.6svh, 12px); }
+  .areas__front b { font-size: clamp(18px, 3.4svh, 21px); }
+  .area__btn { padding: clamp(9px, 2.2svh, 17px) 0 clamp(10px, 2.3svh, 18px); }
+  .area__name { font-size: clamp(21px, min(2.05vw, 4.4svh), 29px); }
+  .area__body { padding: clamp(14px, 3.2svh, 24px) clamp(24px, 2.6vw, 34px); }
+  .area__body h3 { font-size: clamp(22px, 4.3svh, 27px); margin: 6px 0 8px; }
+  .area__body p:not(.area__tag) { font-size: 14px; line-height: 1.55; }
+  .area__topics { margin: clamp(10px, 2.2svh, 16px) 0 clamp(11px, 2.6svh, 20px); }
+  .area__topics li { font-size: 12.5px; padding: clamp(6px, 1.4svh, 9px) 0; }
+}
+@media (min-width: 901px) and (max-height: 640px) {
+  .area__tag { display: none; }
+  .area__body h3 { margin-top: 0; }
 }
