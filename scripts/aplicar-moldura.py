@@ -167,6 +167,33 @@ def abertura_perfil(html: str, p: str) -> str:
     return html
 
 
+RE_BIO_PERFIL = re.compile(r'(<span class="eyebrow">Trajetória</span>)\n[ \t]*<p>([\s\S]*?)</p>')
+RE_REDES_PERFIL = re.compile(r'\n[ \t]*(<p class="profile__links">[\s\S]*?</p>)')
+RE_FRASE_ABERTURA = re.compile(r'(\n[ \t]*<p class="pillar-hero__lead">[\s\S]*?</p>)')
+RE_ACOES_ABERTURA = re.compile(r'(<div class="hero__actions">[\s\S]*?</a>)(</div>)')
+
+
+def compor_abertura_perfil(html: str) -> str:
+    """Leva para a abertura o primeiro parágrafo da trajetória e os links das redes."""
+    if "pillar-hero__portrait" not in html:
+        return html
+    if "pillar-hero__bio" not in html:
+        bio = RE_BIO_PERFIL.search(html)
+        if bio:
+            html = html[:bio.start()] + bio.group(1) + html[bio.end():]
+            html = RE_FRASE_ABERTURA.sub(
+                lambda m: m.group(1) + '\n          <p class="pillar-hero__bio">' + bio.group(2) + "</p>", html, count=1)
+    sec = RE_SECAO_PERFIL.search(html)
+    if sec and "profile__links" not in sec.group(0):
+        redes = RE_REDES_PERFIL.search(html)
+        if redes:
+            html = html.replace(redes.group(0), "", 1)
+            compacto = re.sub(r"\s*\n\s*", "", redes.group(1))
+            html = RE_ACOES_ABERTURA.sub(lambda m: m.group(1) + compacto + m.group(2), html, count=1)
+    return html
+
+
+RE_SECAO_PERFIL = re.compile(r'<section class="pillar-hero pillar-hero--perfil"[^>]*>[\s\S]*?</section>')
 RE_RETRATO = re.compile(r'(<img[^>]*\bsrc="(?:\.\./)*)assets/(cecilia-galvao|thallys-lopo)\.jpg"')
 
 
@@ -222,7 +249,7 @@ def aplicar(caminho: Path) -> str | None:
 
     # Perfil de sócio: retrato na abertura
     if rel in PERFIS:
-        html = abertura_perfil(html, p)
+        html = compor_abertura_perfil(abertura_perfil(html, p))
 
     # Foto da abertura
     if rel in FOTO_ABERTURA:
