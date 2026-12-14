@@ -60,7 +60,7 @@ RODAPE = """<footer class="footer">
       <div class="footer__grid">
         <div>
           <img src="{p}assets/logo-bgl.png" alt="BGL Advogados, Brito Galvão &amp; Lopo Advogados" width="760" height="546" loading="lazy">
-          <p>Advocacia boutique de condução artesanal, nas frentes Empresas e Patrimônio.</p>
+          <p>Advocacia boutique em Goiânia, para empresas, empresários e pessoas com patrimônio relevante.</p>
         </div>
         <div>
           <h4>Atuação</h4>
@@ -87,7 +87,7 @@ RODAPE = """<footer class="footer">
       </div>
       <div class="footer__legal">
         <p>© <span data-year>2026</span> BGL Advogados · Brito Galvão &amp; Lopo Advogados · Sociedade inscrita na OAB/GO sob o n. 9.952.</p>
-        <p>Este site tem caráter informativo, nos termos do Provimento n. 205/2021 do Conselho Federal da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
+        <p>Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
       </div>
     </div>
   </footer>"""
