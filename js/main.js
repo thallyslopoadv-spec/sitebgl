@@ -112,27 +112,6 @@
   });
   window.addEventListener("beforeprint", function () { each(targets, show); });
 
-  /* --- Atuação (home): o painel troca conforme a área em foco --- */
-  each(document.querySelectorAll("[data-areas]"), function (root) {
-    var items = Array.prototype.slice.call(root.querySelectorAll("[data-area]"));
-    function activate(item, allowClose) {
-      var wasActive = item.classList.contains("is-active");
-      items.forEach(function (it) {
-        var on = it === item && !(allowClose && wasActive);
-        it.classList.toggle("is-active", on);
-        var b = it.querySelector(".area__btn");
-        if (b) b.setAttribute("aria-expanded", on);
-      });
-    }
-    items.forEach(function (item) {
-      var btn = item.querySelector(".area__btn");
-      if (!btn) return;
-      item.addEventListener("mouseenter", function () { if (!mobile.matches) activate(item); });
-      btn.addEventListener("focus", function () { if (!mobile.matches) activate(item); });
-      btn.addEventListener("click", function () { activate(item, mobile.matches); });
-    });
-  });
-
   /* --- Triagem (home): monta a mensagem e abre o WhatsApp do escritório.
          Nada é armazenado. --- */
   var triagem = document.getElementById("triagem");

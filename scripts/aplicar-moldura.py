@@ -44,12 +44,12 @@ CABECALHO = """<header class="header" id="topo">
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav class="nav" id="nav" aria-label="Principal">
-        <a href="{p}#escritorio">O escritório</a>
         <a href="{p}#atuacao">Atuação</a>
+        <a href="{p}#escritorio">O escritório</a>
         <a href="{p}#para-quem">Para quem atuamos</a>
-        <a href="{p}#socios">Sócios</a>
+        <a href="{p}#socios">Advogados</a>
         <a href="{p}publicacoes/">Publicações</a>
-        <a class="btn btn--ghost" href="{p}#contato">Agendar conversa</a>
+        <a class="btn btn--ghost" href="{p}#contato">Agendar consulta</a>
       </nav>
     </div>
   </header>"""
@@ -60,7 +60,7 @@ RODAPE = """<footer class="footer">
       <div class="footer__grid">
         <div>
           <img src="{p}assets/logo-bgl.png" alt="BGL Advogados, Brito Galvão &amp; Lopo Advogados" width="760" height="546" loading="lazy">
-          <p>Advocacia boutique em Goiânia, para empresas e empresários.</p>
+          <p>Advocacia boutique em Goiânia, patrimonial e para empresas.</p>
         </div>
         <div>
           <h4>Atuação</h4>
@@ -75,7 +75,7 @@ RODAPE = """<footer class="footer">
           <h4>Escritório</h4>
           <ul>
             <li><a href="{p}#escritorio">O escritório</a></li>
-            <li><a href="{p}#socios">Sócios</a></li>
+            <li><a href="{p}#socios">Advogados</a></li>
             <li><a href="{p}publicacoes/">Publicações</a></li>
             <li><a href="{p}#contato">Contato</a></li>
           </ul>
@@ -154,7 +154,7 @@ def abertura_perfil(html: str, p: str) -> str:
         return html
     retrato = '\n        <figure class="pillar-hero__portrait">%s</figure>' % foto.group(1)
     botao = ('\n          <div class="hero__actions"><a class="btn btn--primary" href="%s#contato">'
-             'Agendar conversa</a></div>' % p)
+             'Agendar consulta</a></div>' % p)
     secao = re.sub(r'\s*<figure class="pillar-hero__photo">[\s\S]*?</figure>', "", sec.group(0))
     secao = secao.replace('<section class="pillar-hero"', '<section class="pillar-hero pillar-hero--perfil"', 1)
     secao = RE_FIM_ABERTURA.sub(lambda m: botao + m.group(1) + retrato + m.group(2), secao, count=1)
