@@ -29,7 +29,7 @@
 
   function posicaoDoLink(el) {
     if (el.closest(".wa-float")) return "botao_flutuante";
-    if (el.closest("header.nav")) return "header";
+    if (el.closest("header.nav, header.header")) return "header";
     if (el.closest(".link-card")) return "link_bio";
     if (el.closest(".hero, .pillar-hero, .article-hero")) return "hero";
     if (el.closest(".cta-band")) return "cta_final";

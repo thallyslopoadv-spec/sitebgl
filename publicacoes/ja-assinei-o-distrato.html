@@ -31,12 +31,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta name="theme-color" content="#16243d">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="preload" href="../assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/artigos.css">
+  <link rel="stylesheet" href="../css/moldura.css">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.bglPronto)document.documentElement.classList.remove('js')},4000);</script>
 
   <style>
     /* Texto justificado com hifenização para margens limpas */
@@ -145,34 +144,42 @@
   <a class="skip-link" href="#artigo">Pular para o conteúdo</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="nav">
-    <div class="nav__inner">
-      <a class="nav__brand" href="../#inicio" aria-label="BGL Advogados, início">
-        <img src="../assets/logo-mark.png" alt="BGL Advogados" width="63" height="40">
+  <header class="header" id="topo">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="BGL Advogados, início">
+        <img src="../assets/marca/monograma-prata.svg" alt="" width="1000" height="637">
+        <img src="../assets/marca/nome-prata.svg" alt="" width="1000" height="57">
       </a>
-      <nav class="nav__menu" id="menu-principal" aria-label="Navegação principal">
-        <ul class="nav__links">
-          <li><a href="../direito-civel/">Civil</a></li>
-          <li><a href="../direito-imobiliario/">Imobiliário</a></li>
-          <li><a href="../direito-empresarial/">Empresarial</a></li>
-          <li><a href="../trabalhista-empresarial/">Trabalhista</a></li>
-          <li><a href="../#equipe">Equipe</a></li>
-          <li><a href="../publicacoes/">Publicações</a></li>
-          <li><a href="../#contato">Contato</a></li>
-        </ul>
-        <div class="nav__cta">
-          <a class="btn btn--primary" href="https://wa.me/5562992509988" target="_blank" rel="noopener">Falar com um advogado</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-toggle__txt">Menu</span><i aria-hidden="true"></i></button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <div class="nav__group">
+          <a href="../#atuacao">Atuação</a>
+          <button class="nav__more" type="button" aria-expanded="false" aria-controls="nav-areas" aria-label="Mostrar as áreas de atuação"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5"/></svg></button>
+          <div class="nav__panel" id="nav-areas">
+            <div class="nav__front">
+              <p>Patrimônio</p>
+              <a href="../direito-imobiliario/"><b>Direito Imobiliário</b><span>Compra e venda, atraso na entrega e distrato</span></a>
+              <a href="../direito-civel/"><b>Direito Civil</b><span>Execuções, cobranças e indenizações</span></a>
+            </div>
+            <div class="nav__front">
+              <p>Empresas</p>
+              <a href="../direito-empresarial/"><b>Direito Empresarial</b><span>Contratos, parcerias e proteção do negócio</span></a>
+              <a href="../trabalhista-empresarial/"><b>Trabalhista Empresarial</b><span>Defesa em reclamações e auditoria</span></a>
+            </div>
+          </div>
         </div>
+        <a href="../#para-quem">Para quem atuamos</a>
+        <a href="../#socios">Advogados</a>
+        <a href="../#escritorio">O escritório</a>
+        <a href="../publicacoes/">Publicações</a>
+        <a class="btn" href="https://wa.me/5562992509988?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20BGL%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta</a>
       </nav>
-      <button class="nav__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
-        <span></span>
-      </button>
     </div>
   </header>
 
   <main id="artigo">
     <header class="article-hero">
-      <div class="article-hero__bg" aria-hidden="true"><img src="../assets/cover-distrato-assinado.jpg" alt="" width="1200" height="675"></div>
+      <div class="article-hero__bg" aria-hidden="true"><img srcset="../assets/web/cover-distrato-assinado-480.webp 480w, ../assets/web/cover-distrato-assinado-800.webp 800w, ../assets/web/cover-distrato-assinado-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 580px" src="../assets/cover-distrato-assinado.jpg" alt="" width="1200" height="675"></div>
       <div class="article-hero__overlay" aria-hidden="true"></div>
       <div class="container--narrow">
         <a class="article-back" href="./"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar para publicações</a>
@@ -232,7 +239,7 @@
         <p class="article-area">Saiba como a BGL atua em <a href="../direito-imobiliario/">direito imobiliário em Goiânia</a>.</p>
 
         <div class="author-box">
-          <img src="../assets/thallys-lopo.jpg" alt="Retrato do Dr. Thallys Lopo" width="84" height="84" loading="lazy">
+          <img srcset="../assets/web/thallys-lopo-480.webp 480w, ../assets/web/thallys-lopo-800.webp 800w, ../assets/web/thallys-lopo-900.webp 900w" sizes="140px" src="../assets/bgl/thallys-lopo.jpg" alt="Retrato do Dr. Thallys Lopo" width="84" height="84" loading="lazy">
           <div>
             <div class="name"><a href="../advogados/thallys-lopo/" rel="author">Dr. Thallys Lopo</a></div>
             <div class="role">Sócio-fundador · OAB/GO 75.672</div>
@@ -248,8 +255,8 @@
         <h2>Leia também</h2>
         <div class="related__grid">
           <article class="post-card reveal" data-anim="zoom">
-            <a class="post-card__link" href="../publicacoes/construtora-rescindiu-contrato-saldo-devedor.html" aria-label="Ler: A construtora rescindiu meu contrato por falta de pagamento, mas nunca me informou o saldo devedor"></a>
-            <div class="post-card__cover"><img src="../assets/cover-construtora-saldo-devedor.jpg" alt="" width="1200" height="675" loading="lazy"></div>
+            <a class="post-card__link" href="construtora-rescindiu-contrato-saldo-devedor.html" aria-label="Ler: A construtora rescindiu meu contrato por falta de pagamento, mas nunca me informou o saldo devedor"></a>
+            <div class="post-card__cover"><img srcset="../assets/web/cover-construtora-saldo-devedor-480.webp 480w, ../assets/web/cover-construtora-saldo-devedor-800.webp 800w, ../assets/web/cover-construtora-saldo-devedor-1200.webp 1200w" sizes="auto, (max-width: 700px) 92vw, 400px" src="../assets/cover-construtora-saldo-devedor.jpg" alt="" width="1200" height="675" loading="lazy"></div>
             <div class="post-card__body">
               <p class="post-card__meta">Dr. Thallys Lopo · 06/11/2026</p>
               <h3>A construtora rescindiu meu contrato por falta de pagamento, mas nunca me informou o saldo devedor</h3>
@@ -257,8 +264,8 @@
             </div>
           </article>
           <article class="post-card reveal" data-anim="zoom">
-            <a class="post-card__link" href="../publicacoes/due-diligence.html" aria-label="Ler: Due Diligence: a Análise que Protege Empresas de Médio Porte para Crescer com Segurança"></a>
-            <div class="post-card__cover"><img src="../assets/cover-duediligence.jpg" alt="" width="1200" height="675" loading="lazy"></div>
+            <a class="post-card__link" href="due-diligence.html" aria-label="Ler: Due Diligence: a Análise que Protege Empresas de Médio Porte para Crescer com Segurança"></a>
+            <div class="post-card__cover"><img srcset="../assets/web/cover-duediligence-480.webp 480w, ../assets/web/cover-duediligence-800.webp 800w, ../assets/web/cover-duediligence-1200.webp 1200w" sizes="auto, (max-width: 700px) 92vw, 400px" src="../assets/cover-duediligence.jpg" alt="" width="1200" height="675" loading="lazy"></div>
             <div class="post-card__body">
               <p class="post-card__meta">Dr. Thallys Lopo · 02/02/2026</p>
               <h3>Due Diligence: a Análise que Protege Empresas de Médio Porte para Crescer com Segurança</h3>
@@ -266,8 +273,8 @@
             </div>
           </article>
           <article class="post-card reveal" data-anim="zoom">
-            <a class="post-card__link" href="../publicacoes/o-socio-morreu.html" aria-label="Ler: O Sócio Morreu. O que Acontece quando Ninguém Preparou a Empresa para Isso?"></a>
-            <div class="post-card__cover"><img src="../assets/cover-socio.jpg" alt="" width="1200" height="675" loading="lazy"></div>
+            <a class="post-card__link" href="o-socio-morreu.html" aria-label="Ler: O Sócio Morreu. O que Acontece quando Ninguém Preparou a Empresa para Isso?"></a>
+            <div class="post-card__cover"><img srcset="../assets/web/cover-socio-480.webp 480w, ../assets/web/cover-socio-800.webp 800w, ../assets/web/cover-socio-1200.webp 1200w" sizes="auto, (max-width: 700px) 92vw, 400px" src="../assets/cover-socio.jpg" alt="" width="1200" height="675" loading="lazy"></div>
             <div class="post-card__body">
               <p class="post-card__meta">Dra. Cecília Galvão · 26/11/2025</p>
               <h3>O Sócio Morreu. O que Acontece quando Ninguém Preparou a Empresa para Isso?</h3>
@@ -288,34 +295,49 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img src="../assets/logo-bgl.png" alt="BGL Advogados, Brito Galvão &amp; Lopo Advogados" width="180" height="129">
-          <p>Advocacia em Goiânia: direito civil, direito imobiliário, trabalhista empresarial e direito empresarial.</p>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <img src="../assets/marca/monograma-prata.svg" alt="BGL Advogados" width="1000" height="637" loading="lazy">
+          <p>Advocacia boutique em Goiânia, patrimonial e para empresas.</p>
         </div>
-        <nav aria-label="Rodapé">
-          <ul class="footer__nav" data-stagger>
-            <li><a href="../direito-civel/">Direito Civil</a></li>
-            <li><a href="../direito-imobiliario/">Direito Imobiliário</a></li>
-            <li><a href="../trabalhista-empresarial/">Trabalhista Empresarial</a></li>
+        <div>
+          <h2>Atuação</h2>
+          <ul>
             <li><a href="../direito-empresarial/">Direito Empresarial</a></li>
-            <li><a href="../#equipe">Equipe</a></li>
+            <li><a href="../trabalhista-empresarial/">Trabalhista Empresarial</a></li>
+            <li><a href="../direito-imobiliario/">Direito Imobiliário</a></li>
+            <li><a href="../direito-civel/">Direito Civil</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Escritório</h2>
+          <ul>
+            <li><a href="../#escritorio">O escritório</a></li>
+            <li><a href="../#socios">Advogados</a></li>
             <li><a href="../publicacoes/">Publicações</a></li>
             <li><a href="../#contato">Contato</a></li>
           </ul>
-        </nav>
+        </div>
+        <div>
+          <h2>Contato</h2>
+          <ul>
+            <li><a href="https://wa.me/5562992509988" target="_blank" rel="noopener">(62) 99250-9988</a></li>
+            <li><a href="mailto:contato@bgladvogados.com.br">contato@bgladvogados.com.br</a></li>
+          </ul>
+          <p>Edifício Terra Office, Sala 1301-A<br>Avenida C4, Qd. 49, Lt. 1 a 14<br>Jardim América, Goiânia/GO<br>74265-040</p>
+          <p><a class="footer__map" href="https://www.google.com/maps/search/?api=1&amp;query=-16.695603,-49.291391" target="_blank" rel="noopener">Como chegar</a></p>
+        </div>
       </div>
-      <div class="footer__bottom">
-        <p class="copy">© <span data-year>2026</span> BGL Advogados - Escritório inscrito na OAB/GO n. 9.952. Todos os direitos reservados.</p>
-        <p class="footer__oab">Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
+      <img class="footer__nome" src="../assets/marca/nome-prata.svg" alt="Brito Galvão &amp; Lopo Advogados" width="1000" height="57" loading="lazy">
+      <div class="footer__legal">
+        <p>© <span data-year>2026</span> BGL Advogados · Brito Galvão &amp; Lopo Advogados · Sociedade inscrita na OAB/GO sob o n. 9.952.</p>
+        <p>Este site tem caráter meramente informativo e não constitui publicidade, propaganda ou captação de clientela vedada pelo Código de Ética da OAB. As informações aqui contidas não substituem a consulta jurídica.</p>
       </div>
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/5562992509988" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
-    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1c2 1.1 4.2 1.6 6.3 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3Zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4 1.2 1.3-3.9-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.6 10 10.2 5.4 16 5.4S26.4 10 26.4 15.7 21.8 26 16 26Zm5.9-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg>
-  </a>
+  <a class="wa-float" href="https://wa.me/5562992509988" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.5.7 4.8 1.9 6.8L3 29l6.7-2.1c2 1.1 4.2 1.6 6.3 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3Zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4 1.2 1.3-3.9-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.6 10 10.2 5.4 16 5.4S26.4 10 26.4 15.7 21.8 26 16 26Zm5.9-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4Z"/></svg></a>
 
   <script src="../js/wa-tracking.js" defer></script>
   <script src="../js/main.js" defer></script>
