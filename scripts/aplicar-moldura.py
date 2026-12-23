@@ -45,7 +45,7 @@ TAMANHOS = {
     "pub-card__media": "(max-width: 700px) 92vw, 400px",
     "pub-feature__media": "(max-width: 900px) 92vw, 720px",
     "article-hero__bg": "(max-width: 900px) 100vw, 580px",
-    "author-box": "140px",
+    "author-box": "220px",
     "ebook__capa": "150px",
     "bio__hero": "480px",
     "link-card": "64px",
@@ -79,7 +79,7 @@ def cabecalho(b, casa, pagina):
         <a href="{ini}#socios">Advogados</a>
         <a href="{ini}#escritorio">O escritório</a>
         <a href="{b}publicacoes/"{aqui("publicacoes")}>Publicações</a>
-        <a class="btn" href="https://wa.me/5562992509988?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20BGL%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta</a>
+        <a class="btn" href="https://wa.me/5562992024371?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20BGL%20e%20gostaria%20de%20falar%20com%20um%20advogado." target="_blank" rel="noopener">Fale conosco</a>
       </nav>
     </div>
   </header>'''
@@ -94,7 +94,7 @@ def rodape(b, casa, pagina):
       <div class="footer__grid">
         <div>
           <img src="{b}assets/marca/monograma-prata.svg" alt="BGL Advogados" width="1000" height="637" loading="lazy">
-          <p>Advocacia boutique em Goiânia, patrimonial e para empresas.</p>
+          <p>Advocacia boutique, patrimonial e para empresas.</p>
         </div>
         <div>
           <h2>Atuação</h2>
@@ -114,7 +114,7 @@ def rodape(b, casa, pagina):
         <div>
           <h2>Contato</h2>
           <ul>
-            <li><a href="https://wa.me/5562992509988" target="_blank" rel="noopener">(62) 99250-9988</a></li>
+            <li><a href="https://wa.me/5562992024371" target="_blank" rel="noopener">(62) 99202-4371</a></li>
             <li><a href="mailto:contato@bgladvogados.com.br">contato@bgladvogados.com.br</a></li>
           </ul>
           <p>Edifício Terra Office, Sala 1301-A<br>Avenida C4, Qd. 49, Lt. 1 a 14<br>Jardim América, Goiânia/GO<br>74265-040</p>
@@ -172,7 +172,7 @@ def folhas(s, b, pagina):
     s = re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/moldura\.css">', "", s)
     artigo = pagina.startswith("publicacoes/")
     pre = "".join(f'\n  <link rel="preload" href="{b}assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>'
-                  for f in ("bodoni-moda" if artigo else "forum", "dm-sans"))
+                  for f in ("forum", "dm-sans"))
     folha = f'\n  <link rel="stylesheet" href="{b}css/{"artigos" if artigo else "styles"}.css">'
     moldura = "" if 'data-moldura="nao"' in s else f'\n  <link rel="stylesheet" href="{b}css/moldura.css">'
     return re.sub(r'\s*<link rel="stylesheet" href="[^"]*css/(?:styles|artigos)\.css">', lambda m: pre + folha + moldura, s, count=1)
@@ -193,7 +193,7 @@ def aplicar(pagina, s, web):
         s = re.sub(r"<script>document\.documentElement\.classList\.add\('js'\);.*?</script>", lambda m: SCRIPT_JS, s, count=1)
         s = re.sub(r'<header class="header".*?</header>', lambda m: cabecalho(b, casa, pagina), s, count=1, flags=re.S)
         s = re.sub(r'<footer class="footer".*?</footer>', lambda m: rodape(b, casa, pagina), s, count=1, flags=re.S)
-        s = re.sub(r'<a class="wa-float".*?</a>', lambda m: f'<a class="wa-float" href="https://wa.me/5562992509988" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">{ICO_WA}</a>', s, count=1, flags=re.S)
+        s = re.sub(r'<a class="wa-float".*?</a>', lambda m: f'<a class="wa-float" href="https://wa.me/5562992024371" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">{ICO_WA}</a>', s, count=1, flags=re.S)
         if "main.js" not in s or '<header class="header"' not in s or '<footer class="footer"' not in s:
             print("ATENÇÃO, moldura incompleta em", pagina)
     return imagens(s, web)

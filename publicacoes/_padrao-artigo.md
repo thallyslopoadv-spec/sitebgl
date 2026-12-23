@@ -4,11 +4,15 @@ Este é o padrão que todo artigo novo do blog da BGL deve seguir, inclusive os 
 
 ## No próprio artigo
 
-**Autoria ligada ao perfil.** No JSON-LD do `BlogPosting`, o `author` traz o `@id` da home (`https://www.bgladvogados.com.br/#cecilia-galvao` ou `#thallys-lopo`) e a `url` do perfil (`/advogados/cecilia-galvao/` ou `/advogados/thallys-lopo/`). O `publisher` traz o `@id` `https://www.bgladvogados.com.br/#legalservice`. A assinatura no topo (`.article-meta`) e o nome no `.author-box` são links para o perfil, com `rel="author"`. O `.author-box` termina com o link "Ver perfil completo".
+**Autoria ligada ao perfil.** No JSON-LD do `BlogPosting`, o `author` traz o `@id` da home (`https://www.bgladvogados.com.br/#cecilia-galvao` ou `#thallys-lopo`) e a `url` do perfil (`/advogados/cecilia-galvao/` ou `/advogados/thallys-lopo/`). O `publisher` traz o `@id` `https://www.bgladvogados.com.br/#legalservice`. A assinatura no topo (`.article-meta`) e o nome no `.author-box` são links para o perfil, com `rel="author"`. O `.author-box` termina com o link "Ver perfil completo". Foto e texto do `.author-box` são os mesmos em todos os artigos do autor: copie do artigo mais recente dele.
+
+**Convite ao contato.** O convite é sempre para falar com "a nossa equipe". Não escreva "um dos sócios", "uma das sócias", "diretamente com o sócio" nem o nome de um advogado. O botão final diz "Falar com a nossa equipe".
+
+**Chamada final.** Não use "conversa sem compromisso", "primeiro contato" nem expressão que sugira atendimento sem honorários.
 
 **Resposta direta no início.** Se o primeiro parágrafo (`p.lead`) ainda não responde de forma direta à pergunta do título, o artigo abre com o bloco `aside.article-summary` ("Em resumo"): duas ou três frases, apenas com afirmações que estão no próprio texto. O mesmo texto vai no campo `abstract` do JSON-LD. Quando o `p.lead` já é a resposta direta, o bloco visível é dispensado e só o `abstract` é preenchido.
 
-**Link para a página da área.** Antes do `.author-box`, inclua o parágrafo `p.article-area`, por exemplo: "Saiba como a BGL atua em direito imobiliário em Goiânia", com link para a página da área (`../direito-civel/`, `../direito-imobiliario/`, `../trabalhista-empresarial/` ou `../direito-empresarial/`).
+**Link para a página da área.** Antes do `.author-box`, inclua o parágrafo `p.article-area`, por exemplo: "Saiba como a BGL atua em direito imobiliário", com link para a página da área (`../direito-civel/`, `../direito-imobiliario/`, `../trabalhista-empresarial/` ou `../direito-empresarial/`).
 
 **Leia também.** Na seção `.related`, coloque até dois artigos da mesma área, do mais recente para o mais antigo, e complete com um terceiro de outra área.
 

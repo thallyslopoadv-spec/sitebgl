@@ -194,6 +194,7 @@ a { color: var(--accent) }
 .title--big { font-size: clamp(1.6rem, 6.2vw, 2rem) }
 .sub        { margin-top: 12px; color: var(--text-soft); font-size: .96rem }
 .hint       { margin-top: 8px; color: var(--text-mute); font-size: .84rem }
+.sub, .hint, .nota, .consent { text-align: justify; -webkit-hyphens: auto; hyphens: auto }
 
 /* =========================================================================
    06 · PERGUNTAS, OPCOES E CAMPOS
@@ -293,7 +294,7 @@ textarea.inp { min-height: 116px; resize: vertical; line-height: 1.55; padding-t
   background: none; color: var(--text-mute);
 }
 .btn--ghost:hover { color: var(--text) }
-.btn--wa { background: var(--wa); color: #fff }
+.btn--wa { background: var(--wa); color: #fff; border-radius: 999px }
 .btn--wa:hover { background: var(--wa-hover); transform: translateY(-1px) }
 .btn--wa svg { width: 21px; height: 21px; flex: none }
 .btn--block { width: 100% }
@@ -475,9 +476,9 @@ var CONFIG = {
 
   /* --- WhatsApp de destino ------------------------------------------------
      Formato internacional, somente digitos: 55 + DDD + numero.
-     Valor atual: numero institucional da BGL - (62) 99250-9988.
+     Valor atual: numero institucional da BGL - (62) 99202-4371.
      >>> TROQUE AQUI se a captacao imobiliaria usar outro numero/atendente. */
-  WHATSAPP_NUMBER: '5562992509988',
+  WHATSAPP_NUMBER: '5562992024371',
 
   /* --- Politica de Privacidade -------------------------------------------
      >>> SUBSTITUA pela URL real da politica.

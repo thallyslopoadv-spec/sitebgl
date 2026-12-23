@@ -9,7 +9,7 @@
 - Equipe
 - Publicações
 - Contato
-- **CTA:** Falar com um advogado
+- **CTA:** Falar com a nossa equipe
 
 ---
 
@@ -23,7 +23,7 @@
 
 **Texto de apoio:** Na BGL, trabalhamos com empresários que entendem que o direito não é custo: é a base que sustenta cada negócio fechado. Estruturamos contratos, relações comerciais e a sociedade em si com rigor técnico e visão de negócio, sempre do lado de quem constrói.
 
-**CTA principal:** Agendar uma conversa
+**CTA principal:** Falar com um advogado
 
 **Link secundário:** Conheça nossas áreas de atuação
 
@@ -155,11 +155,11 @@ Advogado com atuação nas áreas empresarial, trabalhista e contratual, com foc
 
 **H2:** Comece por uma conversa.
 
-**Lead:** Se você tem uma empresa e precisa de respaldo jurídico real, fale com a BGL. O primeiro contato é uma conversa — sem compromisso, sem enrolação.
+**Lead:** Se você tem uma empresa e precisa de respaldo jurídico real, fale com a BGL.
 
 **Dados de contato:**
 - **E-mail:** contato@bgladvogados.com.br
-- **WhatsApp / Telefone:** (62) 99250-9988
+- **WhatsApp / Telefone:** (62) 99202-4371
 - **Instagram:** @bgladvogados
 - **Endereço:** Edifício Terra Office — Avenida C4, Qd. 49, Lote 1 a 14, Sala 1301-A — Jardim América, Goiânia/GO, 74265-040
 

@@ -120,8 +120,8 @@
     medir();
   }
 
-  /* --- Artigos: tempo de leitura, índice e compartilhamento. Montados aqui
-         para valerem também para os artigos futuros, sem mudar o modelo. --- */
+  /* --- Artigos: tempo de leitura. Montado aqui
+         para valer também para os artigos futuros, sem mudar o modelo. --- */
   var artigo = $(".article-body"), corpo = $(".article-body > .container--narrow");
   if (artigo && corpo) {
     var meta = $(".article-meta");
@@ -131,42 +131,6 @@
       var ponto = criar("span", "dot dot--tempo"); ponto.setAttribute("aria-hidden", "true");
       meta.appendChild(ponto);
       meta.appendChild(criar("span", "", Math.max(1, Math.round(palavras / 200)) + " min de leitura"));
-    }
-    var usados = {};
-    var topicos = $$(".article-body > .container--narrow > h2").map(function (h) {
-      if (!h.id) {
-        var id = semAcento(h.textContent).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-        while (usados[id] || document.getElementById(id)) id += "-2";
-        h.id = id;
-      }
-      usados[h.id] = 1;
-      return { el: h, nome: h.textContent.trim() };
-    });
-    if (topicos.length > 2) {
-      var toc = criar("details", "toc"), ol = criar("ol"), largo = window.matchMedia("(min-width: 1081px)");
-      toc.appendChild(criar("summary", "", "Neste artigo"));
-      topicos.forEach(function (t) {
-        var li = criar("li"), a = criar("a", "", t.nome);
-        a.href = "#" + t.el.id; t.link = a; li.appendChild(a); ol.appendChild(li);
-      });
-      toc.appendChild(ol);
-      var ajustar = function () { toc.open = largo.matches; };
-      ajustar(); largo.addEventListener("change", ajustar);
-      var share = criar("button", "share"); share.type = "button";
-      share.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M7.8 7.5 12 3.3l4.2 4.2M5 12.5v6A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-6"/></svg><span aria-live="polite">Compartilhar</span>';
-      share.addEventListener("click", function () {
-        var canon = $('link[rel="canonical"]'), url = canon ? canon.href : location.href, rot = $("span", share);
-        if (navigator.share && mobile.matches) { navigator.share({ title: $("h1").textContent, url: url }).catch(function () {}); return; }
-        if (!navigator.clipboard) { rot.textContent = url; return; }
-        navigator.clipboard.writeText(url).then(function () {
-          rot.textContent = "Link copiado";
-          setTimeout(function () { rot.textContent = "Compartilhar"; }, 2400);
-        }, function () { rot.textContent = url; });
-      });
-      toc.appendChild(share);
-      artigo.insertBefore(toc, corpo);
-      artigo.classList.add("has-toc");
-      acompanhar(topicos);
     }
   }
 
@@ -211,7 +175,7 @@
       es.forEach(function (e) { visiveis[e.isIntersecting ? "add" : "delete"](e.target); });
       flut.classList.toggle("is-off", visiveis.size > 0);
     });
-    $$(".hero__actions, #contato, .cta-band, .article-wa, .ebook, .footer, .article-hero h1").forEach(function (el) { olho.observe(el); });
+    $$(".hero__texto, .hero__actions, #contato, .cta-band, .article-wa, .ebook, .footer, .article-hero h1").forEach(function (el) { olho.observe(el); });
   }
 
   /* No celular, também se recolhe enquanto a leitura desce e volta ao subir. */
@@ -408,7 +372,11 @@
 
   /* --- Método: o ponto de luz vai ao princípio que está sob o cursor --- */
   $$("[data-roda] li").forEach(function (li) {
-    li.addEventListener("pointerenter", function () { li.closest("[data-roda]").style.setProperty("--ang", li.style.getPropertyValue("--a")); });
+    li.addEventListener("pointerenter", function () { 
+      /* Vai sempre pelo lado mais curto do círculo */
+      var roda = li.closest("[data-roda]"), de = parseFloat(getComputedStyle(roda).getPropertyValue("--ang")) || 0, ate = parseFloat(li.style.getPropertyValue("--a"));
+      roda.style.setProperty("--ang", de + ((ate - de) % 360 + 540) % 360 - 180 + "deg");
+    });
     if (reduce) li.classList.add("is-on");
   });
 
