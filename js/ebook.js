@@ -20,7 +20,7 @@
   var CONFIG = {
     WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbxvjB7mb4ZsXnXXCt9eH-XmBIzBND6p9KoZj0kZIisjgq5KhOUJKFgksPg-SW8R8TTRRg/exec",
     WEBHOOK_TOKEN: "bgl-imob-2026",
-    WHATSAPP: "5562992509988",
+    WHATSAPP: "5562992024371",
     /* Meta Pixel das LPs. Carregado so nas paginas com material rico, para
        medir Lead e permitir publico de quem baixou. Vazio = nao carrega. */
     META_PIXEL_ID: "1791041548696543"
